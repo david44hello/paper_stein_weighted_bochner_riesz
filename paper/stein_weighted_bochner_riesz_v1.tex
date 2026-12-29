@@ -1,0 +1,885 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype,booktabs,enumitem}
+\usepackage[letterpaper,margin=1in]{geometry}
+\usepackage{xcolor,eso-pic}
+\definecolor{slatenavy}{HTML}{4A607A}
+\AddToShipoutPictureBG{\AtPageLowerLeft{\put(\LenToUnit{\dimexpr\paperwidth-13.3mm\relax},\LenToUnit{11mm}){\color{slatenavy}\rule{1.3mm}{1.3mm}}\put(\LenToUnit{\dimexpr\paperwidth-13.3mm\relax},\LenToUnit{\dimexpr\paperheight-12.3mm\relax}){\color{slatenavy}\rule{1.3mm}{1.3mm}}}}
+\usepackage[colorlinks=true,urlcolor=blue,linkcolor=black,citecolor=black,hypertexnames=false]{hyperref}
+\emergencystretch=1.5em
+\raggedbottom
+\hypersetup{
+  pdftitle={Stein's (1979) Weighted Bochner--Riesz Conjecture Is False for Small Orders in Every Dimension Above One},
+  pdfauthor={Dave Goel}
+}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Sp}{\mathbb{S}}
+\newcommand{\Schw}{\mathcal{S}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\intt}{\operatorname{int}}
+\newcommand{\one}{\mathbf{1}}
+\makeatletter\renewcommand{\paragraph}{\@startsection{paragraph}{4}{0pt}{0.6\baselineskip}{-0.6em}{\normalfont\itshape}}\makeatother
+
+\title[Stein's weighted Bochner--Riesz conjecture]{Stein's (1979) Weighted Bochner--Riesz Conjecture Is False for Small Orders in Every Dimension Above One}
+\author{Dave Goel}
+\subjclass[2020]{Primary 42B15; Secondary 42B25, 42B20, 11B30}
+\keywords{Bochner--Riesz means, ball multiplier, weighted inequalities, Nikodym maximal function, Kakeya maximal function, Mizohata--Takeuchi conjecture, additive energy, convex bodies}
+
+\begin{document}
+
+\maketitle
+
+\begin{center}
+\vspace{-1.2\baselineskip}
+\footnotesize $\vphantom{1}$\href{https://doi.org/10.5281/zenodo.25736694}{December 29, 2026, 03:20 UTC}\footnotemark[1] \textperiodcentered{} \href{https://mathpreprints.org/PRDFK.MBCSN}{mathpreprints.org/PRDFK.MBCSN}
+\end{center}
+\vspace{0.5\baselineskip}
+
+\begin{abstract}
+In 1979 Stein asked whether the ball multiplier and the Bochner--Riesz means $S^\delta$, defined by $\widehat{S^\delta f}(\xi)=(1-|\xi|^2)_+^\delta\,\widehat f(\xi)$, satisfy the weighted inequality $\int|S^\delta f|^2w\lesssim\int|f|^2Mw$ for all weights $w\ge0$, where $Mw(x)$ is the supremum of the averages of $w$ over all line segments centered at $x$. We prove that in every dimension $n\ge2$ this inequality is false for all sufficiently small orders $\delta\ge0$, and that it fails by a power of the scale. For the ball multiplier ($\delta=0$) Zhang (2026) obtained a logarithmic loss, and left the problem for positive orders open. More precisely, there is an absolute constant $\alpha_0\in(0,1/2]$ such that for $0\le\delta<\alpha_0/6$ and every large $R$ there are nonzero smooth functions $f$ and $w\ge0$, supported in the ball of radius $R$, for which the left side is at least $c(n,\delta)\,R^{(\alpha_0-6\delta)/6}$ times the integral on the right. The constant $\alpha_0$ comes from an arithmetic construction of Cairo, Fenves, Kova\v{c}, Oliveira, Zakharov, and Zhang (2026), the only external input of the proof. The inequality remains false when $Mw$ is replaced by $(M(w^s))^{1/s}$ with $s>1$ close to $1$, whereas for $\delta=0$ and every $s>1$ it is true in dimension one and for the multipliers of convex polytopes. A power loss also occurs for the multiplier of every measurable set that agrees locally with one side of a $C^{2,\beta}$ graph, $0<\beta\le1$, whose second fundamental form is nonzero at some point, and for the Bochner--Riesz multipliers of small order of every compact convex body that contains the origin in its interior and has such a boundary patch.\footnotemark[2]
+\end{abstract}
+\footnotetext[1]{\raggedright Public chronology (UTC; \href{https://mathpreprints.org/PRDFK.MBCSN}{mathpreprints.org/PRDFK.MBCSN} and \href{https://github.com/david44hello/paper_stein_weighted_bochner_riesz/tree/main/timestamps}{timestamp proofs}):
+\begin{itemize}[leftmargin=1.05em,topsep=0.5pt,itemsep=0.2pt,parsep=0pt]\raggedright
+\item \textbf{2026-12-29, 03:20 UTC} --- v1: \href{https://doi.org/10.5281/zenodo.25736694}{doi:10.5281/zenodo.25736694} (latest \href{https://doi.org/10.5281/zenodo.25736693}{25736693}) \textperiodcentered{} \href{https://github.com/david44hello/paper_stein_weighted_bochner_riesz/tree/v1}{GitHub v1}
+\end{itemize}}
+\footnotetext[2]{\raggedright \mathchardef\UrlBigBreakPenalty=10000 \renewcommand{\UrlFont}{\ttfamily\scriptsize}Lean source link (when available): \url{https://github.com/david44hello/paper_stein_weighted_bochner_riesz/tree/main/lean}}
+\setcounter{footnote}{2}
+
+
+\section{Introduction}\label{sec:intro}
+
+In 1971 Fefferman~\cite{Fef71} proved that the ball multiplier is unbounded on $L^p(\R^n)$ for every $p \neq 2$ when $n \ge 2$. In 1979 Stein~\cite[Problems~5(b) and~5(c)]{Ste79} asked for a substitute in weighted $L^2$ spaces: are the ball multiplier and the Bochner--Riesz means controlled by a maximal function of Nikodym or Kakeya type? We show that for the Nikodym maximal function the answer is no, in every dimension $n \ge 2$, for the ball multiplier and for all Bochner--Riesz means of sufficiently small positive order, and that the inequality fails by a power of the scale.
+
+For $n \ge 2$ and $\delta \ge 0$, let $S^\delta$ denote the Bochner--Riesz multiplier of order $\delta$ on $\R^n$, defined on the Schwartz class $\Schw(\R^n)$ by
+\begin{equation}\label{eq:BR-def}
+\widehat{S^\delta f}(\xi) = (1 - |\xi|^2)_+^\delta \widehat{f}(\xi),
+\end{equation}
+where we use the Fourier transform convention $\widehat{f}(\xi) = \int_{\R^n} f(x) e(-x\cdot\xi)\,dx$, $\check{g}(x) = \int_{\R^n} g(\xi) e(x\cdot\xi)\,d\xi$, $e(t) := e^{2\pi i t}$, and $t_+^\delta := t^\delta$ for $t > 0$ and $0$ for $t \le 0$. In particular, at the endpoint $\delta = 0$, $S^0$ is the unit ball multiplier $\widehat{S^0 f}(\xi) = \one_{B_1}(\xi)\widehat{f}(\xi)$, where $B_r := \{x \in \R^n : |x| < r\}$.
+
+Stein's question asks whether, for $\delta \ge 0$ (and possibly after replacing $Mw$ by a slightly larger power $(M(w^s))^{1/s}$ with $s > 1$), one has a weighted $L^2$ inequality of the form
+\begin{equation}\label{eq:stein-conj}
+\int_{\R^n} |S^\delta f(x)|^2 w(x)\, dx
+\;\lesssim_{n,\delta,s}\;
+\int_{\R^n} |f(x)|^2 \bigl(M(w^s)(x)\bigr)^{1/s}\, dx
+\end{equation}
+for all $f \in \Schw(\R^n)$ and all nonnegative locally integrable Borel weights $w$ (in particular, all continuous nonnegative weights), where $M$ is the Nikodym (universal line-segment) maximal operator
+\begin{equation}\label{eq:nikodym-def}
+Mw(x) := \sup_{r > 0,\, \omega \in \Sp^{n-1}} \frac{1}{2r} \int_{-r}^{r} w(x - \lambda\omega)\, d\lambda.
+\end{equation}
+Following Fefferman's disproof~\cite{Fef71} of $L^p$ boundedness of $S^0$ for $p \neq 2$ and $n \ge 2$, weighted $L^2$ inequalities of the form~\eqref{eq:stein-conj} were proposed as a natural substitute linking Bochner--Riesz multipliers directly to Kakeya/Nikodym maximal estimates via Rubio de Francia's extrapolation framework~\cite{Rub82}. In dimension $n = 1$, the analogue of~\eqref{eq:stein-conj} at $\delta = 0$ holds for all $s > 1$ with the Hardy--Littlewood maximal function~\cite{CF76,BCSV06}, and in all dimensions $n \ge 2$, the multiplier $\one_K$ of any compact convex polytope $K \subset \R^n$ satisfies~\eqref{eq:stein-conj} (with implicit constant depending on $K$ and $s$) for every $s > 1$~\cite[Theorem~1.3]{Zha26} (building on C\'ordoba~\cite{Cor81}). For positive-order planar Bochner--Riesz means, Carbery~\cite{Car85} and Carbery--Seeger~\cite{CS00} constructed positive weighted $L^2$ bounds using alternative controlling operators distinct from the Nikodym maximal function.
+
+Recent progress on the closely related Mizohata--Takeuchi conjecture has transformed the landscape for~\eqref{eq:stein-conj}. After Cairo~\cite{Cai25} disproved the global Mizohata--Takeuchi conjecture and Cairo--Zhang~\cite{CZ25} constructed $C^k$ convex hypersurfaces with power loss for the local Mizohata--Takeuchi constant, Zhang~\cite[Theorem~1.2]{Zha26} combined~\cite{CZ25} with a Fefferman-style spatial separation trick to disprove~\eqref{eq:stein-conj} at $\delta = 0$, $s = 1$ with power loss for \emph{some} $C^k$ strictly convex body $K \subset \R^n$ (for any prescribed $k \ge 2$), and remarked in~\cite[Section~4, p.~11]{Zha26} (via a brief heuristic rescaling argument, without detailed error analysis) that the same construction indicates failure for $C^k$ convex bodies at positive orders $0 < \delta < \frac{n-1}{2(n-1+k)}$ and, separately, for $(M(w^s))^{1/s}$ with $s > 1$ close to $1$. For the exact Euclidean ball $B_1$, however, Zhang~\cite[Theorem~4.1 and Appendix~A]{Zha26} obtained only a logarithmic blowup $\log R$ at the endpoint $\delta = 0$ (and $s = 1$), which Appendix~A there also proves for compact sets that agree locally with one side of a H\"older continuous graph, and explicitly noted~\cite[Section~4, p.~11]{Zha26} that the original weighted $L^2$ problem for the Euclidean Bochner--Riesz multiplier $S^\delta$ with $\delta > 0$ remained open.
+
+Subsequently, Cairo, Fenves, Kova\v{c}, Oliveira, Zakharov, and Zhang~\cite{CFKOZZ26} established a power-loss lower bound for the local Mizohata--Takeuchi estimate on \emph{every} $C^{2,\beta}$ hypersurface with somewhere nonvanishing second fundamental form---in particular, for the Euclidean sphere $\Sp^{n-1}$---by constructing arithmetic configurations $(A, B)$ with exponentially large parabolic additive energy and controlled strip occupancy via totally real number fields (\cite[Proposition~4.1]{CFKOZZ26}). However,~\cite{CFKOZZ26} treats only the Fourier extension operator $E_\Sigma$ against the X-ray norm $\|Xw\|_\infty$, and does not address Stein's weighted $L^2$ conjecture for Bochner--Riesz multipliers $S^\delta$ or maximal operators such as $M$ that take suprema over all scales.
+
+In this paper, we bridge the arithmetic parabolic-energy configurations of~\cite{CFKOZZ26} with a direct, exact-phase support-separation mechanism on the Fourier side to refute the weighted $L^2$ inequality~\eqref{eq:stein-conj}, for $s = 1$ and for $s > 1$ close to $1$, for the Euclidean ball multiplier and sufficiently small positive-order Bochner--Riesz multipliers $S^\delta$ in every dimension $n \ge 2$, and more generally for every measurable set agreeing locally with one side of a curved $C^{2,\beta}$ graph and every convex body possessing a curved $C^{2,\beta}$ boundary patch. Our counterexamples are stated directly against the uncentered universal oriented-box maximal operator
+\begin{equation}\label{eq:mrect-def}
+M_{\mathrm{rect}} w(x) := \sup_{P \in \mathcal{R}_x} \frac{1}{|P|} \int_P w(y)\, dy,
+\end{equation}
+where $\mathcal{R}_x$ denotes the family of all nondegenerate closed rectangular boxes in $\R^n$ (images under rigid motions $O(n)\ltimes\R^n$ of $\prod_{j=1}^n [0, L_j]$ with $L_1, \dots, L_n > 0$) containing $x$. For continuous nonnegative weights, $M_{\mathrm{rect}} w$ pointwise dominates $Mw$, the strong maximal operator, and (up to a dimensional constant) $x$-containing Kakeya tube and Hardy--Littlewood maximal operators, while remaining pointwise comparable to $Mw$ up to a factor of $2n$ (Lemma~\ref{lem:mrect-dom}).
+
+\subsection{Main results}
+
+Let $C > 1$ be an absolute constant supplied by~\cite[Proposition~4.1]{CFKOZZ26} (restated in an equivalent form in Proposition~\ref{prop:cfkozz} below); there, $C^{-k}$ is the separation of the points of a finite set. We fix one such constant throughout the paper, and define the absolute, dimension-independent exponent
+\begin{equation}\label{eq:alpha0-def}
+\alpha_0 := \frac{\log 2}{\log C} \in (0, 1/2].
+\end{equation}
+(As shown in Remark~\ref{rem:alpha0}, $C \ge 4$ and $\alpha_0 \le 1/2$ are forced by Proposition~\ref{prop:cfkozz}.)
+
+\begin{theorem}[Power-loss disproof for Euclidean Bochner--Riesz means]\label{thm:ball}
+Let $n \ge 2$ and let $\alpha_0 = \frac{\log 2}{\log C} > 0$ be as in~\eqref{eq:alpha0-def}. For every $\delta \ge 0$ and $s \in [1, \infty)$ satisfying
+\begin{equation}\label{eq:ball-threshold}
+6\delta + \Bigl(1 - \frac{1}{s}\Bigr) < \alpha_0,
+\end{equation}
+there exist constants $R_0 = R_0(n, \delta) \ge 1$ and $c = c(n, \delta) > 0$ (independent of $s$) such that for every $R \ge R_0$, there exist nonzero functions $f, w \in C_c^\infty(B_R)$ with $w \ge 0$ satisfying
+\begin{equation}\label{eq:ball-bound}
+\int_{\R^n} |S^\delta f(x)|^2 w(x)\, dx
+\;\ge\; c\, R^{\frac{\alpha_0 - 6\delta - (1 - 1/s)}{6}}
+\int_{\R^n} |f(x)|^2 \bigl(M_{\mathrm{rect}}(w^s)(x)\bigr)^{1/s}\, dx.
+\end{equation}
+Moreover, there is an absolute constant $\kappa_0 > 0$ such that along the sequence of radii $R_k = \kappa_0 C^{3k}$ ($k \in 2^{\N} = \{2, 4, 8, \dots\}$ sufficiently large depending on $n$ and $\delta$), the exponent in~\eqref{eq:ball-bound} doubles to $\frac{\alpha_0 - 6\delta - (1 - 1/s)}{3}$.
+\end{theorem}
+
+Since for continuous nonnegative weights $M_{\mathrm{rect}} w$ pointwise dominates the centered and uncentered Nikodym maximal operators, the strong maximal operator, and (up to a dimensional constant for cylindrical tubes) every $x$-containing Kakeya tube maximal operator (Lemma~\ref{lem:mrect-dom}), Theorem~\ref{thm:ball} yields immediate consequences for the weighted $L^2$ inequality~\eqref{eq:stein-conj}. We say that such an inequality fails with power loss $R^\theta$ if for every sufficiently large $R$ there are nonzero $f, w \in C_c^\infty(B_R)$ with $w \ge 0$ for which its left-hand side is at least $c R^\theta$ times the integral on its right-hand side, where $\theta > 0$ and $c > 0$ do not depend on $R$.
+
+\begin{corollary}\label{cor:stein}
+For every dimension $n \ge 2$:
+\begin{enumerate}
+\item For every $0 \le \delta < \alpha_0/6$, the weighted $L^2$ inequality~\eqref{eq:stein-conj} at $s = 1$, namely $\int_{\R^n} |S^\delta f|^2 w \lesssim_{n,\delta} \int_{\R^n} |f|^2 Mw$, fails with quantitative power loss $R^{(\alpha_0 - 6\delta)/6}$ for all sufficiently large $R$ (and $R_k^{(\alpha_0 - 6\delta)/3}$ along $R_k = \kappa_0 C^{3k}$, $k \in 2^{\N}$). In particular, the Euclidean ball multiplier ($\delta = 0$) suffers power loss $R^{\alpha_0/6}$ (respectively $R_k^{\alpha_0/3}$), and~\eqref{eq:stein-conj} fails for positive-order Bochner--Riesz means $S^\delta$ on the dimension-independent range $\delta \in (0, \alpha_0/6)$.
+\item For every $\delta \ge 0$ and $s \in [1, \infty)$ with $6\delta + (1 - 1/s) < \alpha_0$ (in particular, for $\delta = 0$ and all $1 \le s < (1 - \alpha_0)^{-1}$, where $(1 - \alpha_0)^{-1} \in (1, 2]$ since $\alpha_0 \le 1/2$), the inequality~\eqref{eq:stein-conj} with $(M(w^s))^{1/s}$---and likewise with $(M_{\mathrm{rect}}(w^s))^{1/s}$---fails with power loss for the Euclidean ball and Bochner--Riesz means $S^\delta$.
+\end{enumerate}
+\end{corollary}
+
+Our method does not rely on any global symmetry of the ball. By replacing the exact boundary phase with its smooth quadratic Taylor polynomial on a finer scale (needed to preserve arbitrary-order integration by parts in the spatial cutoff when the boundary has only finite smoothness $C^{2,\beta}$), we obtain a universal power-loss refutation for arbitrary domains and convex bodies with a curved $C^{2,\beta}$ boundary patch. Here $C^{2,\beta}$ means that the second derivatives are H\"older continuous of order $\beta$, and we write $B_r^{n-1} := \{\xi' \in \R^{n-1} : |\xi'| < r\}$. For a measurable set $\Omega \subset \R^n$, let $\widehat{S_\Omega f} = \one_\Omega \widehat{f}$. For a compact convex body $K \subset \R^n$ with $0 \in \intt(K)$ and Minkowski gauge $\rho_K(\xi) := \inf\{\lambda > 0 : \xi \in \lambda K\}$, define the generalized Bochner--Riesz multiplier
+\begin{equation}\label{eq:SK-def}
+\widehat{S_K^\delta f}(\xi) = \bigl(1 - \rho_K(\xi)\bigr)_+^\delta \widehat{f}(\xi), \qquad \delta \ge 0.
+\end{equation}
+
+\begin{theorem}[Universal power loss for $C^{2,\beta}$ domains and convex bodies]\label{thm:general}
+Let $n \ge 2$ and $0 < \beta \le 1$.
+\begin{enumerate}
+\item[(a)] Let $\Omega \subset \R^n$ be any measurable set such that, near some point $p_0 \in \partial\Omega$ and after a rigid motion in $O(n)\ltimes\R^n$, $\Omega$ coincides in a cylinder $B_{r_0}^{n-1} \times (-a_0, a_0)$ ($r_0, a_0 > 0$) with the epigraph $\{(\xi', \xi_n) : |\xi'| < r_0,\, \phi(\xi') < \xi_n < a_0\}$ of a $C^{2,\beta}$ function $\phi$ satisfying $\phi(0) = 0$, $\nabla\phi(0) = 0$, and $D^2\phi(0) \neq 0$. Then for every $s \in [1, \infty)$ with $1 - 1/s < \alpha_0$, there exist $R_0(\Omega) \ge 1$ and $c(\Omega) > 0$ (depending on $\Omega$, the chosen boundary patch, and $\beta$, and independent of $s$) such that for all $R \ge R_0(\Omega)$ there exist nonzero $f, w \in C_c^\infty(B_R)$ with $w \ge 0$ satisfying
+\begin{equation}\label{eq:omega-bound}
+\int_{\R^n} |S_\Omega f(x)|^2 w(x)\, dx
+\;\ge\; c(\Omega)\, R^{\frac{\alpha_0 - (1 - 1/s)}{2(1 + 4/\beta)}}
+\int_{\R^n} |f(x)|^2 \bigl(M_{\mathrm{rect}}(w^s)(x)\bigr)^{1/s}\, dx.
+\end{equation}
+\item[(b)] Let $K \subset \R^n$ be a compact convex body with $0 \in \intt(K)$ whose boundary $\partial K$ contains a $C^{2,\beta}$ patch with nonzero second fundamental form at some point $p_0 \in \partial K$ (near $p_0$ and after a rigid motion, $\intt(K)$ is the epigraph of a function $\phi$ as in~(a)). Then for every $\delta \ge 0$ and $s \in [1, \infty)$ satisfying
+\begin{equation}\label{eq:K-threshold}
+2\Bigl(1 + \frac{4}{\beta}\Bigr)\delta + \Bigl(1 - \frac{1}{s}\Bigr) < \alpha_0,
+\end{equation}
+there exist $R_0(K, \delta) \ge 1$ and $c(K, \delta) > 0$ (depending on $K$, $\delta$, the chosen boundary patch, and $\beta$, and independent of $s$) such that for all $R \ge R_0(K, \delta)$ there exist nonzero $f, w \in C_c^\infty(B_R)$ with $w \ge 0$ satisfying
+\begin{equation}\label{eq:K-bound}
+\int_{\R^n} |S_K^\delta f(x)|^2 w(x)\, dx
+\;\ge\; c(K, \delta)\, R^{\frac{\alpha_0 - 2(1 + 4/\beta)\delta - (1 - 1/s)}{2(1 + 4/\beta)}}
+\int_{\R^n} |f(x)|^2 \bigl(M_{\mathrm{rect}}(w^s)(x)\bigr)^{1/s}\, dx.
+\end{equation}
+The same conclusion holds if $(1 - \rho_K(\xi))_+^\delta$ in~\eqref{eq:SK-def} is replaced by $(1 - \rho_K(\xi)^2)_+^\delta$.
+\end{enumerate}
+Moreover, in both~(a) and~(b), if the boundary patch near $p_0$ is $C^\infty$, then the factor $1 + 4/\beta$ in~\eqref{eq:omega-bound},~\eqref{eq:K-threshold}, and~\eqref{eq:K-bound} improves to $3$, recovering the sufficient disproof range $6\delta + (1 - 1/s) < \alpha_0$ of Theorem~\ref{thm:ball}.
+\end{theorem}
+
+Theorem~\ref{thm:general} complements Zhang's existential $C^k$ counterexample~\cite[Theorem~1.2]{Zha26} by a \emph{universal} power-loss disproof valid for every curved $C^{2,\beta}$ ($0 < \beta \le 1$) convex body (and every measurable set agreeing locally with one side of a curved $C^{2,\beta}$ graph), with no global convexity or global smoothness required in part~(a).
+
+\subsection{Overview of the proof}
+
+Passing from a Mizohata--Takeuchi counterexample on $\Sp^{n-1}$ to a counterexample to Stein's weighted $L^2$ conjecture~\eqref{eq:stein-conj} involves two essential obstructions that do not appear in~\cite{CFKOZZ26}:
+\begin{enumerate}
+\item \emph{All-scales control of $M_{\mathrm{rect}}$ vs.\ the X-ray norm.} The Nikodym and oriented-box maximal operators take suprema over arbitrarily small scales, so $M_{\mathrm{rect}} w \ge w$ everywhere for continuous $w$. As in~\cite{Fef71,Zha26}, we must separate $\supp f$ and $\supp w$ by a macroscopic distance $\sim T$ so that every line segment or rectangular box meeting both supports has length (or longest side) $\gtrsim_n T$, allowing $M_{\mathrm{rect}} w$ on $\supp f$ to be bounded by $O_n(T^{-1}\|Xw\|_\infty)$ via a simple Fubini slicing argument (Lemma~\ref{lem:mrect-sep}).
+\item \emph{Exact phase cancellation and positive Bochner--Riesz smoothing.} Unlike the difference of rescaled indicators used in~\cite{Zha26}, applying $S^\delta$ ($\delta \ge 0$) directly to a wave packet localized near the south pole of $\Sp^{n-1}$ requires separating the transverse frequency variable $\sigma = \xi_n - \phi(\xi')$ cleanly from the tangential variable $\xi'$ without destroying positivity of the bilinear kernel $K_{\zeta,\zeta'}$ from~\cite{CFKOZZ26}.
+\end{enumerate}
+
+Our construction resolves both obstructions cleanly in five steps:
+\begin{itemize}
+\item \emph{Exact $\xi'$-phase and vertical support localization.} Near the south pole of $\Sp^{n-1}$, where $\xi_n = \phi(\xi') + \sigma$ with $\phi(\xi') = -\sqrt{1 - |\xi'|^2}$, we define $\widehat{f}(\xi', \xi_n) = e(-t_0\phi(\xi')) c(\xi')^{-\delta} g(\xi') \phi_2(\frac{T}{10}(\xi_n - \phi(\xi')))$ with $t_0 = 10T$, $c(\xi') = 2\sqrt{1 - |\xi'|^2}$, and $\check{\phi}_2 = \psi_2 \in C_c^\infty([-1,1])$ nonnegative. Inverting in $\xi_n$ first immediately forces $\supp f \subset \{|x_n| \le T/10\}$, while placing the smooth weight $w$ inside $[-Y,Y]^{n-1} \times [9T, 11T]$ guarantees a macroscopic vertical gap of $8.9 T$ between $\supp f$ and $\supp w$.
+\item \emph{Exact Laplace evaluation of the Bochner--Riesz kernel.} On $\supp w$ ($x_n = t_0 + t$, $|t| \le T$), the phase $e(-t_0\phi(\xi'))$ and amplitude $c(\xi')^{-\delta}$ cancel \emph{identically}. Applying Fubini's theorem and analytic continuation of the Laplace integral $\int_0^\infty \sigma^\delta e^{-z\sigma}\,d\sigma = \Gamma(\delta+1)z^{-\delta-1}$ reduces the leading $\sigma$-integral to $c_\delta A_\delta(t)$, where $c_\delta \neq 0$ and $A_\delta(t) = \int_{-1}^1 \psi_2(u)(t_0 + t - \frac{T}{10}u)^{-\delta-1}\,du \gtrsim_\delta T^{-\delta-1}$ is strictly positive and independent of $\xi'$ (Lemma~\ref{lem:laplace}). The remainder from $(1 - \sigma/c(\xi'))^\delta - 1$ gains a full factor of $T^{-1}$, which beats the energy loss by $H^{-5-\alpha_0}$.
+\item \emph{Nonnegative parabolic-energy kernel and $T \sim H^3$ scaling.} Because $A_\delta(t)$ is independent of $\xi'$, $|c_\delta A_\delta(t)|^2 \gtrsim_\delta T^{-2-2\delta}$ pulls directly outside the $L^2(w)$ integral, leaving the exact nonnegative bilinear kernel of~\cite[Lemma~3.4]{CFKOZZ26} with smooth positive bump $\tilde{\chi} = \|\psi_0\|_2^{-2}(\psi_0 * \psi_0)$. Using the worst-case bound $\#B \le 3HL_k$, Case~2 of the X-ray estimate (Lemma~\ref{lem:xray}) is ensured by $YH \lesssim T$; combined with $h^2 T = H$ and the phase-matching condition $Th/Y \lesssim 1$, this requires $T \gtrsim H^3$. Choosing $h = \frac{1}{4}H^{-1}$, $Y = 8H^2$, and $T = 16H^3$ attains this minimal order and gives $\|S^\delta f\|_{L^2(w)}^2 \gtrsim_{n,\delta} E(A,B) Y^{-(n-1)} T^{-1-2\delta}$.
+\item \emph{Compact spatial truncation via nonstationary phase.} Since $f$ is already compactly supported in $x_n$, multiplying by a smooth radial cutoff $\psi(x')$ supported in $B_{20T}^{n-1}$ (equal to $1$ on $B_{15T}^{n-1}$) produces $f_{\mathrm{tr}} \in C_c^\infty(B_{21T})$. On $|x'| \ge 15T$, the tangential phase $x'\cdot\xi' + (x_n - t_0)\phi(\xi')$ has gradient $\gtrsim_n |x'|$, and an explicit $N$-fold integration-by-parts induction (Lemma~\ref{lem:ibp}) makes $\|S^\delta(f - f_{\mathrm{tr}})\|_{L^2(w)}$ smaller than an arbitrary negative power of $H$.
+\item \emph{Universal $L^s$ box bound with exact $L_k$-cancellation.} On $\supp f_{\mathrm{tr}}$, Fubini's theorem yields $M_{\mathrm{rect}}(w^s)(x) \lesssim_n \|w\|_\infty^{s-1} T^{-1}\|Xw\|_\infty \lesssim_n (\#B)^{2(s-1)} L_k \#B$. Taking the $1/s$-power and using the elementary bound $\#B / L_k \le 3H$ cancels $L_k$ up to a single factor, which the energy bound of Proposition~\ref{prop:cfkozz} absorbs, yielding the ratio $T^{-2\delta} H^{-(1-1/s)} \frac{E(A,B)}{L_k \#A \#B} \gtrsim H^{\alpha_0 - 6\delta - (1-1/s)}$.
+\end{itemize}
+For general $C^{2,\beta}$ boundaries (Theorem~\ref{thm:general}), $\phi$ has only $2 + \beta$ derivatives and cannot be differentiated $N$ times in the spatial cutoff. Replacing $\phi(\xi')$ in the definition of $\widehat{f}$ by its $C^\infty$ quadratic Taylor polynomial $q(\xi')$ and choosing $h \sim H^{-2/\beta}$ keeps $t_0|\phi(\xi') - q(\xi')| \lesssim H^{-1}$, restoring both the remainder bound and the $N$-fold nonstationary-phase cutoff simultaneously.
+
+Our work starts from Zhang~\cite{Zha26}, who disproved Stein's inequality for some convex bodies by a power, and for the ball by a logarithm. Our result covers far more: the loss is a power for the ball itself, for Bochner--Riesz means of small positive order, and for every convex body with a curved piece of smooth boundary. Specifically, for every $k \ge 2$ and $\varepsilon > 0$, \cite[Theorem~1.2]{Zha26} gives a convex body with $C^k$ boundary and the loss $R^{\frac{n-1}{n-1+k}-\varepsilon}$ at $\delta = 0$, $s = 1$, with a remark that a loss persists for these bodies at small positive orders and for $s > 1$ close to $1$, and \cite[Theorems~4.1 and~A.1]{Zha26} give the loss $\log R$ for the ball and for compact sets that agree locally with one side of a H\"older continuous graph. Theorem~\ref{thm:ball} gives the loss $R^{(\alpha_0 - 6\delta)/6}$ for the ball and every order $0 \le \delta < \alpha_0/6$, and Theorem~\ref{thm:general} gives a power loss for every convex body with a curved $C^{2,\beta}$ boundary patch. On the other hand, the exponent of Zhang's special bodies is explicit, and for small $k$ and $\varepsilon$ it is larger than ours, because $\alpha_0 \le 1/2$. The separation of the supports of $f$ and $w$ goes back to~\cite{Fef71,Zha26}, and the arithmetic sets $A$ and $B$ come from~\cite{CFKOZZ26}.
+
+\section{Preliminaries}\label{sec:prelim}
+
+\subsection*{Notation}
+Throughout the paper, $X \lesssim Y$ means that $X$ is at most an absolute constant times $Y$, while $X \lesssim_p Y$ allows this constant to depend on the subscripted parameter(s) $p$. We write $X \sim_p Y$ if $X \lesssim_p Y \lesssim_p X$, and $\# S$ for the cardinality of a finite set $S$. Coordinates on $\R^n$ ($n \ge 2$) are split as $x = (x', x_n) = (x_1, x'', x_n) \in \R \times \R^{n-2} \times \R$ and similarly $\xi = (\xi', \xi_n) = (\xi_1, \xi'', \xi_n)$, with the $x''$ variables omitted when $n = 2$.
+
+\subsection{Oriented-box maximal operator and spatial separation}
+
+We first record the domination and separation bounds for $M_{\mathrm{rect}}$ defined in~\eqref{eq:mrect-def}. For any nonnegative Borel measurable function $w : \R^n \to [0, \infty)$, let
+\[
+\|Xw\|_\infty := \sup_{\ell} \int_\ell w\, d\mathcal{H}^1 = \sup_{\omega \in \Sp^{n-1},\, v \in \omega^\perp} \int_{\R} w(v + t\omega)\, dt
+\]
+denote the supremum of its X-ray transform over all affine lines $\ell \subset \R^n$.
+
+\begin{lemma}[Comparison of $M_{\mathrm{rect}}$ and $M$]\label{lem:mrect-dom}
+Let $w : \R^n \to [0, \infty)$ be continuous. Then for every $x \in \R^n$,
+\[
+Mw(x) \;\le\; \sup_{I \ni x} \frac{1}{\mathcal{H}^1(I)} \int_I w\, d\mathcal{H}^1 \;\le\; M_{\mathrm{rect}} w(x) \;\le\; 2n\, Mw(x),
+\]
+where the second supremum runs over all nondegenerate closed line segments $I \subset \R^n$ containing $x$. Moreover, $M_{\mathrm{rect}} w(x)$ pointwise dominates the strong maximal operator and $x$-containing rectangular Kakeya tube maximal operators of every eccentricity at $x$, and dominates the Hardy--Littlewood maximal operator and $x$-containing cylindrical Kakeya tube maximal operators up to a dimensional constant.
+\end{lemma}
+
+\begin{proof}
+The first inequality is immediate because every centered segment $\{x - \lambda\omega : |\lambda| \le r\}$ contains $x$. For the second, let $I = \{x_0 + t u_1 : t \in [0, L]\}$ be any closed line segment of length $L > 0$ containing $x$, with $u_1 \in \Sp^{n-1}$. Extend $u_1$ to an orthonormal basis $\{u_1, \dots, u_n\}$ of $\R^n$, and for $\varepsilon > 0$ consider the closed rectangular box
+\[
+P_\varepsilon := \Bigl\{ x_0 + t_1 u_1 + \sum_{j=2}^n t_j u_j : t_1 \in [0, L],\; t_j \in [-\varepsilon, \varepsilon]\text{ for } 2 \le j \le n \Bigr\} \in \mathcal{R}_x.
+\]
+Then $|P_\varepsilon|^{-1}\int_{P_\varepsilon} w \le M_{\mathrm{rect}} w(x)$ for every $\varepsilon > 0$. By uniform continuity of $w$ on the compact set $P_1$, letting $\varepsilon \downarrow 0$ yields $L^{-1}\int_0^L w(x_0 + t_1 u_1)\,dt_1 \le M_{\mathrm{rect}} w(x)$. For the third inequality, every closed box $P \in \mathcal{R}_x$ is convex and hence star-shaped about $x$; writing $P = \{x + r\omega : \omega \in \Sp^{n-1},\, 0 \le r \le \ell(\omega)\}$ in polar coordinates centered at $x$ gives $|P| = \frac{1}{n}\int_{\Sp^{n-1}} \ell(\omega)^n\, d\sigma(\omega)$ and
+\begin{align*}
+\int_P w(y)\, dy
+&= \int_{\Sp^{n-1}} \int_0^{\ell(\omega)} w(x + r\omega)\, r^{n-1}\, dr\, d\sigma(\omega) \\
+&\le \int_{\Sp^{n-1}} \ell(\omega)^{n-1} \bigl(2\ell(\omega)\, Mw(x)\bigr)\, d\sigma(\omega)
+\;=\; 2n\, |P|\, Mw(x),
+\end{align*}
+so dividing by $|P|$ and taking the supremum over $P \in \mathcal{R}_x$ yields $M_{\mathrm{rect}} w(x) \le 2n\, Mw(x)$. The remaining comparisons are immediate because Euclidean balls and cylindrical tubes containing $x$ are enclosed in concentric cubes or boxes in $\mathcal{R}_x$ of comparable volume up to a dimensional constant, while axis-parallel boxes and rectangular tubes containing $x$ lie directly in $\mathcal{R}_x$.
+\end{proof}
+
+\begin{lemma}[Fubini bound under macroscopic separation]\label{lem:mrect-sep}
+Let $w \in C_c^\infty(\R^n)$ with $w \ge 0$, and let $D > 0$. If $x \in \R^n$ satisfies $\operatorname{dist}(x, \supp w) \ge D$, then for every $s \in [1, \infty)$,
+\begin{equation}\label{eq:mrect-sep}
+\bigl(M_{\mathrm{rect}}(w^s)(x)\bigr)^{1/s}
+\;\le\; \|w\|_\infty^{1 - 1/s} \Bigl(\frac{\sqrt{n}}{D} \|Xw\|_\infty\Bigr)^{1/s}.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Fix any box $P \in \mathcal{R}_x$. If $P \cap \supp w = \emptyset$, then $\int_P w^s = 0$. Otherwise, choose $y \in P \cap \supp w$, so $|y - x| \ge D$. Write
+\[
+P = \Bigl\{ z_0 + \sum_{j=1}^n t_j u_j : t_j \in [0, L_j] \Bigr\}
+\]
+with an orthonormal basis $\{u_1, \dots, u_n\}$ of $\R^n$ and side lengths $L_1, \dots, L_n > 0$. Writing $x = z_0 + \sum_{j=1}^n t_j(x) u_j$ and $y = z_0 + \sum_{j=1}^n t_j(y) u_j$ with $t_j(x), t_j(y) \in [0, L_j]$, we have $|t_j(y) - t_j(x)| \le L_j$ for each $j$, whence
+\[
+D^2 \;\le\; |y - x|^2 \;=\; \sum_{j=1}^n \bigl|t_j(y) - t_j(x)\bigr|^2 \;\le\; \sum_{j=1}^n L_j^2 \;\le\; n \max_{1 \le j \le n} L_j^2.
+\]
+Choose $j_0 \in \{1, \dots, n\}$ such that $L_{j_0} = \max_j L_j \ge D/\sqrt{n}$. Applying Fubini's theorem along the $u_{j_0}$-direction and using $0 \le w(z)^s \le \|w\|_\infty^{s-1} w(z)$, we obtain
+\begin{align*}
+\frac{1}{|P|} \int_P w(z)^s\, dz
+&\le \frac{\|w\|_\infty^{s-1}}{\prod_{j \neq j_0} L_j} \int_{\prod_{j \neq j_0}[0, L_j]}
+\Biggl(\frac{1}{L_{j_0}} \int_0^{L_{j_0}} w\Bigl(z_0 + \sum_{j \neq j_0} t_j u_j + t_{j_0} u_{j_0}\Bigr)\, dt_{j_0}\Biggr)
+\prod_{j \neq j_0} dt_j \\
+&\le \|w\|_\infty^{s-1} \frac{\|Xw\|_\infty}{L_{j_0}}
+\;\le\; \|w\|_\infty^{s-1} \frac{\sqrt{n}}{D} \|Xw\|_\infty.
+\end{align*}
+Taking the supremum over $P \in \mathcal{R}_x$ and raising both sides to the power $1/s$ gives~\eqref{eq:mrect-sep}.
+\end{proof}
+
+\subsection{Arithmetic parabolic-energy configurations}
+
+For $a \in \R$, set $P(a) := (a, a^2) \in \R^2$. For finite sets $A \subset \R$ and $B \subset \R^2$, the parabolic additive energy is defined by
+\[
+E(A, B) := \#\bigl\{(a, a', \zeta, \zeta') \in A \times A \times B \times B : P(a) + \zeta = P(a') + \zeta'\bigr\}.
+\]
+We take as our sole external arithmetic input Proposition~4.1 of Cairo, Fenves, Kova\v{c}, Oliveira, Zakharov, and Zhang~\cite{CFKOZZ26}, restated below in an equivalent form (expanding $L_k \le \exp(O(k))$ for $k \ge 2$ into $L_k \in [1, e^{c_0 k}]$ and recording finiteness and nonemptiness, which follow immediately from conditions~(i)--(iii)).
+
+\begin{proposition}[{\cite[Proposition~4.1]{CFKOZZ26}}]\label{prop:cfkozz}
+There exist absolute constants $C > 1$ and $c_0 > 0$ such that for every $k \in 2^{\N} := \{2^j : j \in \Z_{\ge 1}\}$, there exist finite nonempty sets $A \subseteq [-1, 1]$ and $B \subseteq [-1, 1]^2$ and a real number $L_k \in [1, e^{c_0 k}]$ satisfying:
+\begin{enumerate}
+\item[(i)] $A$ is $C^{-k}$-separated (i.e., $|a - a'| \ge C^{-k}$ for all distinct $a, a' \in A$).
+\item[(ii)] For all $s_0 \in \R$ and all intervals $I \subset \R$ of length $C^{-k}$,
+\[
+\#\bigl\{(b, \tau) \in B : \tau - 2 s_0 b \in I\bigr\} \;\le\; L_k.
+\]
+\item[(iii)] The parabolic additive energy satisfies
+\[
+\frac{E(A, B)}{L_k \#A \#B} \;\ge\; 2^k.
+\]
+\end{enumerate}
+\end{proposition}
+
+\begin{remark}\label{rem:alpha0}
+Setting $H := C^k$ (for $k \in 2^{\N}$ with $H \ge 2$), Proposition~\ref{prop:cfkozz} implies three elementary bounds that we will use repeatedly:
+\begin{enumerate}
+\item Since $A \subseteq [-1, 1]$ is $H^{-1}$-separated, $\#A \le \lfloor 2H \rfloor + 1 \le 3H$.
+\item Covering $[-1, 1]$ by $\lceil 2H \rceil$ closed intervals of length $H^{-1}$ and applying~(ii) with $s_0 = 0$ yields
+\begin{equation}\label{eq:B-L-bound}
+\#B \;\le\; \lceil 2H \rceil L_k \;\le\; 3 H L_k, \qquad\text{so}\qquad \frac{\#B}{L_k} \;\le\; 3H.
+\end{equation}
+\item Since $L_k \le e^{c_0 k}$ and $H = C^k$, we have $L_k \le H^{\gamma_0}$ where $\gamma_0 := c_0 / \log C > 0$ is an absolute constant, and hence $\#B \le 3 H^{1 + \gamma_0}$.
+\end{enumerate}
+Finally, we record the elementary upper bound $\alpha_0 \le 1/2$. On one hand, for each $(a, a', \zeta) \in A^2 \times B$, $P(a) + \zeta = P(a') + \zeta'$ determines $\zeta'$ uniquely, so $E(A, B) \le (\#A)^2 \#B$, which together with~(iii) and $L_k \ge 1$ gives $2^k \le \#A$. On the other hand, tuples with $\zeta = \zeta'$ satisfy $a = a'$ (contributing $(\#A)(\#B)$ tuples), while for each ordered pair of distinct points $\zeta = (b,\tau) \neq \zeta' = (b',\tau')$ in $B$, the equations $a - a' = b' - b$ and $a^2 - (a')^2 = \tau' - \tau$ admit no solution if $b' = b$ and determine both $a - a'$ and $a + a'$ uniquely if $b' \neq b$ (contributing at most $(\#B)(\#B - 1)$ off-diagonal tuples). Hence $E(A, B) \le (\#A)(\#B) + (\#B)(\#B - 1)$, and dividing by $L_k \#A \#B$ with $L_k \ge 1$ and~\eqref{eq:B-L-bound} yields $2^k \le 1 + \frac{\#B}{L_k \#A} \le 1 + \frac{3H}{\#A}$. Combining both bounds gives $2^k(2^k - 1) \le (\#A)(2^k - 1) \le 3H = 3 C^k$ for all sufficiently large $k \in 2^{\N}$; taking $k$-th roots as $k \to \infty$ forces $C \ge 4$ and therefore $\alpha_0 = \frac{\log 2}{\log C} \le \frac{1}{2}$ (in particular, $H = C^k \ge 16 \ge 2$ for all $k \in 2^{\N}$).
+\end{remark}
+
+\subsection{Two analytic lemmas}
+
+We isolate two elementary analytic tools: the exact Laplace evaluation of the Bochner--Riesz vertical integral, and the $N$-fold nonstationary-phase cutoff bound.
+
+\begin{lemma}[Exact Laplace evaluation]\label{lem:laplace}
+Fix a nonnegative function $\psi_2 \in C_c^\infty([-1, 1])$ with $\int_{-1}^1 \psi_2(u)\,du = 1$, and set $\phi_2 := \widehat{\psi_2} \in \Schw(\R)$. Let $\delta \ge 0$, $T \ge 1$, $t_0 := 10 T$, and $|t| \le T$. Then
+\begin{equation}\label{eq:laplace-id}
+\int_0^\infty \sigma^\delta e\bigl((t_0 + t)\sigma\bigr)\, \phi_2\Bigl(\frac{T}{10}\sigma\Bigr)\, d\sigma
+\;=\; c_\delta\, A_\delta(t),
+\end{equation}
+where
+\[
+c_\delta := \frac{\Gamma(\delta + 1)}{(2\pi)^{\delta + 1}} e^{i\frac{\pi}{2}(\delta + 1)} \neq 0,
+\qquad
+A_\delta(t) := \int_{-1}^{1} \frac{\psi_2(u)}{\bigl(t_0 + t - \frac{T}{10}u\bigr)^{\delta + 1}}\, du.
+\]
+In particular, $A_\delta(t)$ is real, strictly positive, and satisfies
+\begin{equation}\label{eq:A-lower}
+(11.1\, T)^{-\delta - 1} \;\le\; A_\delta(t) \;\le\; (8.9\, T)^{-\delta - 1}
+\qquad\text{for all } |t| \le T.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+For $\varepsilon > 0$, consider the regularized integral
+\[
+I(\varepsilon) := \int_0^\infty \sigma^\delta e^{-\varepsilon\sigma} e\bigl((t_0 + t)\sigma\bigr)\, \phi_2\Bigl(\frac{T}{10}\sigma\Bigr)\, d\sigma.
+\]
+Since $\delta \ge 0$ and $\phi_2 \in \Schw(\R)$, we have $|\sigma^\delta e^{-\varepsilon\sigma} \phi_2(\frac{T}{10}\sigma)| \le \sigma^\delta |\phi_2(\frac{T}{10}\sigma)| \in L^1(0, \infty)$, so dominated convergence yields $\lim_{\varepsilon \downarrow 0} I(\varepsilon) = \int_0^\infty \sigma^\delta e((t_0+t)\sigma)\phi_2(\frac{T}{10}\sigma)\,d\sigma$.
+
+On the other hand, substituting $\phi_2(\frac{T}{10}\sigma) = \int_{-1}^1 \psi_2(u) e(-\frac{T}{10}u\sigma)\,du$ and noting that $\sigma^\delta e^{-\varepsilon\sigma}\psi_2(u) \in L^1((0,\infty)\times[-1,1])$, Fubini's theorem gives
+\[
+I(\varepsilon) = \int_{-1}^{1} \psi_2(u) \Biggl(\int_0^\infty \sigma^\delta e^{-(\varepsilon - 2\pi i \omega(t,u))\sigma}\, d\sigma\Biggr) du,
+\qquad
+\omega(t, u) := t_0 + t - \frac{T}{10}u.
+\]
+For $|t| \le T$ and $u \in [-1, 1]$, we have $\omega(t, u) \in [8.9 T, 11.1 T] \subset (0, \infty)$. For any $z \in \mathbb{C}$ with $\operatorname{Re}(z) > 0$, analytic continuation from $z \in (0, \infty)$ gives $\int_0^\infty \sigma^\delta e^{-z\sigma}\,d\sigma = \Gamma(\delta+1) z^{-\delta-1}$ (with the principal branch $\arg z \in (-\pi/2, \pi/2)$). Setting $z = \varepsilon - 2\pi i \omega(t, u)$ gives $|z^{-\delta-1}| = (\varepsilon^2 + 4\pi^2\omega(t,u)^2)^{-(\delta+1)/2} \le (17.8\pi T)^{-\delta-1}$ uniformly for $u \in [-1, 1]$ and $\varepsilon > 0$, while as $\varepsilon \downarrow 0$, $\arg z \to -\pi/2$ and thus $z^{-\delta-1} \to (2\pi \omega(t,u))^{-\delta-1} e^{i\frac{\pi}{2}(\delta+1)}$. Applying dominated convergence on $[-1, 1]$ as $\varepsilon \downarrow 0$ proves~\eqref{eq:laplace-id}. The bounds~\eqref{eq:A-lower} follow immediately from $\psi_2 \ge 0$, $\int_{-1}^1 \psi_2 = 1$, and $\omega(t, u) \in [8.9 T, 11.1 T]$.
+\end{proof}
+
+\begin{lemma}[Nonstationary-phase spatial tail]\label{lem:ibp}
+Let $d := n - 1 \ge 1$, $T \ge 1$, $Y \ge 1$, and $t_0 := 10T$. Suppose $U \subset \R^d$ is an open neighborhood of a compact set $K_0 \subset \R^d$, $\theta \in C^\infty(U)$ is real-valued, and $a \in C_c^\infty(U)$ is supported in $K_0$. Assume that for some constants $B_k \ge 1$ ($k \ge 2$) and $C_j \ge 1$ ($j \ge 0$):
+\begin{enumerate}
+\item $|\nabla\theta(\xi')| \le (40\sqrt{d})^{-1}$ on $K_0$;
+\item $|\partial_{\xi_m}^k \theta(\xi')| \le B_k$ on $K_0$ for all $1 \le m \le d$ and $k \ge 2$;
+\item $|\partial_{\xi_m}^j a(\xi')| \le C_j Y^j$ on $K_0$ for all $1 \le m \le d$ and $j \ge 0$.
+\end{enumerate}
+Define
+\[
+F(x', x_n) := \int_{\R^d} e\bigl(x'\cdot\xi' + (x_n - t_0)\theta(\xi')\bigr)\, a(\xi')\, d\xi'.
+\]
+Then for every integer $N \ge 0$, every $|x'| \ge 15T$, and every $|x_n| \le T/10$,
+\begin{equation}\label{eq:ibp-pointwise}
+\bigl|F(x', x_n)\bigr| \;\lesssim_{N, d, \{B_k\}, \{C_j\}}\; |K_0|\, \Bigl(\frac{Y}{|x'|}\Bigr)^N.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Fix $x'$ with $|x'| \ge 15T$ and $x_n$ with $|x_n| \le T/10$, and set $\Phi(\xi') := x'\cdot\xi' + (x_n - t_0)\theta(\xi')$. Choose $m \in \{1, \dots, d\}$ maximizing $|x_m|$, so $|x_m| \ge |x'|/\sqrt{d} \ge 15T/\sqrt{d}$. Since $|x_n - t_0| \le 10.1 T$ and $|\partial_{\xi_m}\theta(\xi')| \le (40\sqrt{d})^{-1}$ on $K_0$, we have
+\[
+\bigl|\partial_{\xi_m}\Phi(\xi')\bigr|
+\;\ge\; |x_m| - 10.1 T \cdot \frac{1}{40\sqrt{d}}
+\;\ge\; |x_m| - \frac{10.1}{600}|x_m|
+\;\ge\; \frac{1}{2}|x_m|
+\;\ge\; \frac{|x'|}{2\sqrt{d}}
+\]
+for all $\xi' \in K_0$. By continuity of $\nabla\theta$ on $U$ and compactness of $K_0 \subset U$, we have $|\partial_{\xi_m}\Phi| \ge \frac{|x'|}{4\sqrt{d}} > 0$ on an open neighborhood $V \subset U$ of $K_0$. Also, for every $p \ge 2$, $|\partial_{\xi_m}^p \Phi(\xi')| = |x_n - t_0|\,|\partial_{\xi_m}^p \theta(\xi')| \le 10.1 B_p T$ on $K_0$.
+
+Define the differential operator $D u := (2\pi i\,\partial_{\xi_m}\Phi)^{-1} \partial_{\xi_m} u$ on $V$, so $D(e(\Phi)) = e(\Phi)$, with formal transpose $D^t u := -\partial_{\xi_m}\bigl((2\pi i\,\partial_{\xi_m}\Phi)^{-1} u\bigr)$ on $C_c^\infty(V)$. Since $\supp a \subset K_0 \subset V$, integrating by parts $N$ times produces no boundary terms and yields
+\[
+F(x', x_n) = \int_{K_0} e\bigl(\Phi(\xi')\bigr)\, (D^t)^N a(\xi')\, d\xi'.
+\]
+We claim by induction on $N \ge 0$ that $(D^t)^N a$ is a finite linear combination (with coefficients depending only on $N$) of terms of the form
+\[
+(\partial_{\xi_m}\Phi)^{-N - r}\, (\partial_{\xi_m}^j a)\, \prod_{\ell=1}^{r} \partial_{\xi_m}^{p_\ell}\Phi,
+\]
+where $0 \le r \le N$, $j \ge 0$, each $p_\ell \ge 2$, and $j + \sum_{\ell=1}^r (p_\ell - 1) = N$. For $N = 0$, this holds with $r = j = 0$. Assuming the claim for $N$, applying $D^t$ to such a term multiplies it by $(\partial_{\xi_m}\Phi)^{-1}$ and differentiates one of the three factors: differentiating $(\partial_{\xi_m}\Phi)^{-N-r-1}$ inserts $\partial_{\xi_m}^2\Phi$ and increments $r$ by $1$ (keeping $r + 1 \le N + 1$ and adding $2 - 1 = 1$ to the sum); differentiating $\partial_{\xi_m}^j a$ increments $j$ by $1$; and differentiating $\partial_{\xi_m}^{p_q}\Phi$ increments $p_q$ by $1$. In all three cases the structural invariants are preserved for $N + 1$.
+
+Finally, on $K_0$ each such term is bounded in magnitude by
+\[
+\lesssim_{N, d, \{B_k\}, \{C_j\}}\; |x'|^{-N - r}\, Y^j\, T^r
+\;=\; |x'|^{-N}\, Y^j\, \Bigl(\frac{T}{|x'|}\Bigr)^r
+\;\le\; \Bigl(\frac{Y}{|x'|}\Bigr)^N,
+\]
+since $Y \ge 1$, $j \le N$, and $T/|x'| \le 1/15 \le 1$. Integrating over $K_0$ proves~\eqref{eq:ibp-pointwise}.
+\end{proof}
+
+\subsection{Smooth bump functions and the X-ray bound}\label{sec:xray}
+
+Fix once and for all an even, nonnegative function $\psi_0 \in C_c^\infty([-1/2, 1/2])$ with $\int_{\R} \psi_0 = 1$, and define
+\begin{equation}\label{eq:chitilde-def}
+\tilde{\chi} := \frac{\psi_0 * \psi_0}{\|\psi_0\|_{L^2(\R)}^2} \in C_c^\infty([-1, 1]),
+\qquad
+\tilde{\eta} := \widehat{\tilde{\chi}} = \frac{|\widehat{\psi_0}|^2}{\|\psi_0\|_{L^2(\R)}^2} \in \Schw(\R).
+\end{equation}
+By Cauchy--Schwarz and evenness of $\psi_0$, $0 \le \tilde{\chi}(u) \le \tilde{\chi}(0) = 1$ for all $u \in \R$, and $\tilde{\chi}$ is even. Moreover, $\tilde{\eta} \ge 0$ everywhere, $\tilde{\eta}$ is even, and $\tilde{\eta}(0) = \|\psi_0\|_2^{-2} > 0$. By continuity of $\tilde{\eta}$, we fix once and for all absolute constants $z_0 \in (0, 1/2]$ and $\kappa_1 > 0$ such that
+\begin{equation}\label{eq:eta-lower}
+\tilde{\eta}(z) \;\ge\; \kappa_1 > 0 \qquad\text{for all } |z| \le z_0.
+\end{equation}
+Since $\tilde{\eta} \in \Schw(\R)$, there is an absolute constant $C_{\tilde{\eta}} \ge 1$ such that
+\begin{equation}\label{eq:eta-decay}
+\tilde{\eta}(z) \;\le\; C_{\tilde{\eta}} (1 + |z|)^{-2} \qquad\text{for all } z \in \R.
+\end{equation}
+
+We now record the self-contained X-ray estimate for the smooth weights we use throughout the paper (a smooth-bump version of~\cite[Lemma~3.5]{CFKOZZ26}, proved here directly so all constants and curvature factors are tracked explicitly).
+
+\begin{lemma}[X-ray and $L^1$ bounds for the smooth weight]\label{lem:xray}
+Let $n \ge 2$, $H \ge 2$, $L \ge 1$, and $\mu \in \R \setminus \{0\}$. Let $B \subset [-1, 1]^2$ be a finite nonempty set satisfying $\#\{(b,\tau) \in B : \tau - 2s_0 b \in I\} \le L$ for every $s_0 \in \R$ and every interval $I \subset \R$ of length $H^{-1}$. Suppose $h, Y, T > 0$ satisfy
+\begin{equation}\label{eq:scale-cond}
+Y H \;\le\; T \qquad\text{and}\qquad h^2 T \;=\; c_T H
+\end{equation}
+for a constant $c_T > 0$, and let $t_0 \in \R$. Define $w \in C_c^\infty(\R^n)$ by
+\begin{equation}\label{eq:w-def}
+w(x', x_n) := \tilde{\chi}\Bigl(\frac{x_n - t_0}{T}\Bigr)
+\Biggl(\prod_{j=1}^{n-1} \tilde{\chi}\Bigl(\frac{x_j}{Y}\Bigr)\Biggr)
+\Biggl|\sum_{(b, \tau) \in B} e\Bigl(h b x_1 + \frac{\mu}{2} h^2 \tau (x_n - t_0)\Bigr)\Biggr|^2.
+\end{equation}
+Then $w \ge 0$, $\supp w \subset [-Y, Y]^{n-1} \times [t_0 - T, t_0 + T]$, $\|w\|_\infty \le (\#B)^2$, and
+\begin{equation}\label{eq:xray-bound}
+\|Xw\|_\infty \;\lesssim_{\mu, c_T}\; \sqrt{n}\, T L \#B,
+\qquad
+\int_{\R^n} w(x)\, dx \;\lesssim_{\mu, c_T, n}\; Y^{n-1} T L \#B.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Nonnegativity, the support inclusion, and $\|w\|_\infty \le (\#B)^2$ follow immediately from $0 \le \tilde{\chi} \le 1$ and $\supp\tilde{\chi} \subset [-1, 1]$.
+
+We first observe a one-dimensional spacing estimate: if $Z > 0$, $|c_\zeta| = 1$, and $(\omega_\zeta)_{\zeta \in B} \subset \R$ has the property that every interval of length $Z^{-1}$ contains at most $Q$ elements $\zeta \in B$, then by Plancherel/Fourier inversion and~\eqref{eq:eta-decay},
+\begin{align}
+\int_{\R} \tilde{\chi}\Bigl(\frac{t}{Z}\Bigr) \Biggl|\sum_{\zeta \in B} c_\zeta e(t\omega_\zeta)\Biggr|^2 dt
+&= Z \sum_{\zeta, \zeta' \in B} c_\zeta \overline{c_{\zeta'}}\, \tilde{\eta}\bigl(Z(\omega_\zeta - \omega_{\zeta'})\bigr) \notag\\
+&\le Z \sum_{\zeta \in B} \sum_{m \in \Z} \sum_{\substack{\zeta' \in B \\ Z(\omega_{\zeta'} - \omega_\zeta) \in [m, m+1)}} C_{\tilde{\eta}} \bigl(1 + \max(0, |m| - 1)\bigr)^{-2} \notag\\
+&\le C_{\tilde{\eta}} \Biggl(\sum_{m \in \Z} \bigl(1 + \max(0, |m| - 1)\bigr)^{-2}\Biggr) Z Q \#B \;\lesssim\; Z Q \#B. \label{eq:1d-spacing}
+\end{align}
+
+Now let $\ell = \{p + r(\sin\theta\,\nu, \cos\theta) : r \in \R\}$ be any affine line in $\R^n$, with $p \in \R^n$, $\nu \in \Sp^{n-2}$, and $\theta \in [0, \pi/2]$ (reversing $r$ if needed so $\cos\theta \ge 0$).
+
+\emph{Case 1: $0 \le \theta \le \pi/4$.} Then $\cos\theta \ge 1/\sqrt{2}$. Bounding $\prod_{j=1}^{n-1} \tilde{\chi}(x_j/Y) \le 1$ and substituting $t = p_n - t_0 + r\cos\theta$ (so $dr \le \sqrt{2}\,dt$ and $x_1 = p_1 - (p_n - t_0)\nu_1\tan\theta + t\nu_1\tan\theta$), we obtain
+\[
+\int_\ell w\, d\mathcal{H}^1
+\;\le\; \sqrt{2} \int_{\R} \tilde{\chi}\Bigl(\frac{t}{T}\Bigr) \Biggl|\sum_{\zeta \in B} c_\zeta e(t\omega_\zeta)\Biggr|^2 dt,
+\]
+where $|c_\zeta| = 1$ and $\omega_\zeta = \frac{\mu}{2} h^2 \tau + h b \nu_1\tan\theta = \frac{\mu}{2} h^2 (\tau - 2 s_0 b)$ with $s_0 := -\frac{\nu_1\tan\theta}{\mu h} \in \R$. If $\omega_\zeta$ lies in an interval of length $T^{-1}$, then $\tau - 2 s_0 b$ lies in an interval of length $\frac{2}{|\mu| h^2 T} = \frac{2}{|\mu| c_T} H^{-1}$, which is covered by $\lceil \frac{2}{|\mu| c_T}\rceil$ intervals of length $H^{-1}$ and therefore contains at most $Q := \lceil \frac{2}{|\mu| c_T}\rceil L$ points of $B$. Applying~\eqref{eq:1d-spacing} with $Z = T$ yields $\int_\ell w \lesssim_{\mu, c_T} T L \#B$.
+
+\emph{Case 2: $\pi/4 < \theta \le \pi/2$.} Then $\sin\theta > 1/\sqrt{2}$. Choose $j \in \{1, \dots, n-1\}$ with $|\nu_j| \ge (n-1)^{-1/2}$, so $|\sin\theta\,\nu_j| \ge (2(n-1))^{-1/2}$. Bounding all other $\tilde{\chi}$ factors by $1$, bounding the exponential sum trivially by $(\#B)^2$, and substituting $u = p_j + r\sin\theta\,\nu_j$ gives
+\[
+\int_\ell w\, d\mathcal{H}^1
+\;\le\; \sqrt{2(n-1)}\, (\#B)^2 \int_{\R} \tilde{\chi}\Bigl(\frac{u}{Y}\Bigr)\, du
+\;\le\; 2\sqrt{2n}\, Y (\#B)^2.
+\]
+By~\eqref{eq:B-L-bound} (which uses only the strip bound at $s_0 = 0$) and~\eqref{eq:scale-cond}, we have $Y(\#B)^2 \le 3 (YH) L \#B \le 3 T L \#B$, hence $\int_\ell w \lesssim \sqrt{n}\, T L \#B$.
+
+Combining both cases proves the first inequality in~\eqref{eq:xray-bound}. Integrating $w(x', x_n)$ first in $x_n$ along vertical lines and then over $x' \in [-Y, Y]^{n-1}$ gives $\int_{\R^n} w \le (2Y)^{n-1}\|Xw\|_\infty$, yielding the second inequality in~\eqref{eq:xray-bound}.
+\end{proof}
+
+\section{Proof of Theorem~\ref{thm:ball} (Euclidean Bochner--Riesz Means)}\label{sec:ball}
+
+Let $n \ge 2$ and $\delta \ge 0$ be fixed, and let $C > 1$, $c_0 > 0$, $\alpha_0 = \frac{\log 2}{\log C}$, and $\gamma_0 = \frac{c_0}{\log C}$ be the absolute constants from Proposition~\ref{prop:cfkozz} and Remark~\ref{rem:alpha0}. Throughout this section, we first construct $(f_{\mathrm{tr}}, w)$ for each sufficiently large $k \in 2^{\N}$ with $H := C^k$, and then pass to arbitrary $R \ge R_0(n, \delta)$.
+
+\subsection{Geometry near the south pole and scale parameters}
+
+For $|\xi'| \le 1/2$, define the smooth south-pole graph and vertical thickness factor
+\[
+\phi(\xi') := -\sqrt{1 - |\xi'|^2}, \qquad c(\xi') := 2\sqrt{1 - |\xi'|^2} \in [\sqrt{3}, 2].
+\]
+For $0 \le t \le 1/4$, we have the elementary identity
+\[
+\Bigl(1 - \frac{t}{2}\Bigr) - \sqrt{1 - t}
+\;=\; \frac{t^2/4}{1 - t/2 + \sqrt{1 - t}}
+\;\in\; \Bigl[0, \frac{t^2}{6}\Bigr],
+\]
+since $1 - t/2 + \sqrt{1 - t} \ge 7/8 + \sqrt{3}/2 > 3/2$. Setting $t = |\xi'|^2$ gives
+\begin{equation}\label{eq:sphere-taylor}
+\phi(\xi') = -1 + \frac{1}{2}|\xi'|^2 + r(\xi'), \qquad |r(\xi')| \le \frac{1}{6}|\xi'|^4 \qquad (|\xi'| \le 1/2).
+\end{equation}
+Writing $\xi_n = \phi(\xi') + \sigma$ for $|\xi'| \le 1/2$, we factor $1 - |\xi|^2 = c(\xi')\sigma - \sigma^2$, so
+\begin{equation}\label{eq:BR-factor}
+(1 - |\xi|^2)_+^\delta = c(\xi')^\delta \sigma_+^\delta \Bigl(1 - \frac{\sigma}{c(\xi')}\Bigr)_+^\delta, \qquad \sigma \in \R.
+\end{equation}
+
+Given $k \in 2^{\N}$ with $H = C^k$ sufficiently large depending on $n$ and $\delta$ (exact thresholds are specified below), let $A \subseteq [-1, 1]$, $B \subseteq [-1, 1]^2$, and $L = L_k \in [1, H^{\gamma_0}]$ be supplied by Proposition~\ref{prop:cfkozz}. Set the explicit scales
+\begin{equation}\label{eq:ball-scales}
+h := \frac{1}{4} H^{-1}, \qquad Y := 2\frac{H}{h} = 8 H^2, \qquad T := \frac{H}{h^2} = 16 H^3, \qquad t_0 := 10 T.
+\end{equation}
+Observe that $YH = 8 H^3 = \frac{1}{2} T \le T$ and $h^2 T = H$, so~\eqref{eq:scale-cond} holds with $c_T = 1$.
+
+\subsection{Construction of \texorpdfstring{$w$, $f$, and $f_{\mathrm{tr}}$}{w, f, and f\_tr}}
+
+Define the nonnegative smooth weight $w \in C_c^\infty(\R^n)$ by~\eqref{eq:w-def} with $\mu = 1$ and the scales~\eqref{eq:ball-scales}:
+\begin{equation}\label{eq:w-ball}
+w(x', x_n) := \tilde{\chi}\Bigl(\frac{x_n - t_0}{T}\Bigr)
+\Biggl(\prod_{j=1}^{n-1} \tilde{\chi}\Bigl(\frac{x_j}{Y}\Bigr)\Biggr)
+\Biggl|\sum_{(b, \tau) \in B} e\Bigl(h b x_1 + \frac{1}{2} h^2 \tau (x_n - t_0)\Bigr)\Biggr|^2.
+\end{equation}
+Then $\supp w \subset [-Y, Y]^{n-1} \times [9T, 11T]$. Since $Y/T = (2H)^{-1}$, once $H \ge \sqrt{n-1}$ we have $(n-1)Y^2 + (11T)^2 \le (12T)^2$, so $\supp w \subset B_{12T}$. By Lemma~\ref{lem:xray} (with $\mu = c_T = 1$),
+\begin{equation}\label{eq:w-ball-bounds}
+\|w\|_\infty \le (\#B)^2,
+\qquad
+\|Xw\|_\infty \lesssim \sqrt{n}\, T L \#B,
+\qquad
+\int_{\R^n} w(x)\, dx \lesssim_n Y^{n-1} T L \#B.
+\end{equation}
+
+Next, fix $\phi_1 \in C_c^\infty([-z_0/2, z_0/2])$ with $0 \le \phi_1 \le 1$ and $\phi_1 \equiv 1$ on $[-z_0/4, z_0/4]$, where $z_0 \in (0, 1/2]$ is from~\eqref{eq:eta-lower}. Fix $\psi_2 \in C_c^\infty([-1, 1])$ nonnegative with $\int_{-1}^1 \psi_2 = 1$, and set $\phi_2 := \widehat{\psi_2} \in \Schw(\R)$ as in Lemma~\ref{lem:laplace}. Define $g \in C_c^\infty(\R^{n-1})$ by
+\begin{equation}\label{eq:g-def}
+g(\xi') := \Biggl(\sum_{a \in A} \phi_1\bigl(Y(\xi_1 - ha)\bigr)\Biggr) \prod_{j=2}^{n-1} \phi_1(Y\xi_j) \;\ge\; 0
+\end{equation}
+(with the empty product equal to $1$ when $n = 2$). For distinct $a, a' \in A$, we have $|ha - ha'| \ge h H^{-1}$, whereas each bump $\phi_1(Y(\xi_1 - ha))$ is supported in an interval of half-width $\frac{z_0}{2Y} = \frac{z_0}{4} \frac{h}{H} \le \frac{1}{8} \frac{h}{H}$. Hence the summands in~\eqref{eq:g-def} have pairwise disjoint supports, and once $H \ge 4\sqrt{n}$ we have $\supp g \subset B_{2h}^{n-1} \subset B_{1/4}^{n-1}$ (since $|\xi_1| \le h + \frac{z_0}{2Y} \le \frac{3}{2}h$ and $|\xi_j| \le \frac{z_0}{2Y} \le \frac{h}{8H}$ for $j \ge 2$).
+
+Define $f \in \Schw(\R^n)$ via its Fourier transform by
+\begin{equation}\label{eq:fhat-ball}
+\widehat{f}(\xi', \xi_n) := e\bigl(-t_0 \phi(\xi')\bigr)\, c(\xi')^{-\delta}\, g(\xi')\, \phi_2\Bigl(\frac{T}{10}\bigl(\xi_n - \phi(\xi')\bigr)\Bigr).
+\end{equation}
+Inverting in $\xi_n$ first (writing $\xi_n = \phi(\xi') + \sigma$) yields
+\begin{equation}\label{eq:f-phys-ball}
+f(x', x_n) = \frac{10}{T}\, \psi_2\Bigl(\frac{10 x_n}{T}\Bigr) \int_{\R^{n-1}} e\bigl(x'\cdot\xi' + (x_n - t_0)\phi(\xi')\bigr)\, c(\xi')^{-\delta}\, g(\xi')\, d\xi'.
+\end{equation}
+Because $\supp\psi_2 \subset [-1, 1]$, $f(x', x_n)$ vanishes identically for $|x_n| > T/10$. Moreover, by Plancherel's theorem, translation invariance in $\xi_n$, $c(\xi') \ge \sqrt{3}$, and pairwise disjointness of the summands in $g$,
+\begin{equation}\label{eq:f-L2-ball}
+\|f\|_{L^2(\R^n)}^2 = \|\widehat{f}\|_{L^2(\R^n)}^2
+\;\le\; 10\cdot 3^{-\delta} \|\psi_2\|_{L^2(\R)}^2 \|\phi_1\|_{L^2(\R)}^{2(n-1)} \frac{\#A}{Y^{n-1} T}
+\;\lesssim_{n,\delta}\; \frac{\#A}{Y^{n-1} T}.
+\end{equation}
+
+Finally, fix a radial cutoff $\psi \in C_c^\infty(B_{20T}^{n-1})$ satisfying $0 \le \psi \le 1$ and $\psi \equiv 1$ on $B_{15T}^{n-1}$, and define
+\begin{equation}\label{eq:ftr-def}
+f_{\mathrm{tr}}(x', x_n) := \psi(x')\, f(x', x_n).
+\end{equation}
+Then $f_{\mathrm{tr}} \in C_c^\infty(\R^n)$ with $\supp f_{\mathrm{tr}} \subset B_{20T}^{n-1} \times [-T/10, T/10] \subset B_{21T}$, and $|f_{\mathrm{tr}}(x)| \le |f(x)|$ everywhere.
+
+\subsection{Lower bound for \texorpdfstring{$\|S^\delta f\|_{L^2(w)}^2$}{||S\^{}delta f||\_L2(w)\^{}2}}
+
+Let $(x', t_0 + t) \in \supp w$, so $|t| \le T$. Substituting $\xi_n = \phi(\xi') + \sigma$ in Fourier inversion for $S^\delta f$ and using~\eqref{eq:BR-factor} and~\eqref{eq:fhat-ball}, the factors $e(-t_0\phi(\xi'))$ and $c(\xi')^{-\delta}$ cancel \emph{identically}, giving
+\begin{equation}\label{eq:Sdelta-exact}
+(S^\delta f)(x', t_0 + t) = \int_{\R^{n-1}} e\bigl(x'\cdot\xi' + t\phi(\xi')\bigr)\, g(\xi')\, J_\delta(\xi', t)\, d\xi',
+\end{equation}
+where
+\[
+J_\delta(\xi', t) := \int_0^{c(\xi')} \sigma^\delta \Bigl(1 - \frac{\sigma}{c(\xi')}\Bigr)^\delta e\bigl((t_0 + t)\sigma\bigr)\, \phi_2\Bigl(\frac{T}{10}\sigma\Bigr)\, d\sigma.
+\]
+By Lemma~\ref{lem:laplace}, we decompose $J_\delta(\xi', t) = c_\delta A_\delta(t) + J_{\delta, \mathrm{rem}}(\xi', t)$ and correspondingly
+\begin{equation}\label{eq:M-R-decomp}
+(S^\delta f)(x', t_0 + t) = M_{\mathrm{main}}(x', t) + \mathcal{R}(x', t),
+\end{equation}
+where
+\begin{align*}
+M_{\mathrm{main}}(x', t) &:= c_\delta A_\delta(t) \int_{\R^{n-1}} e\bigl(x'\cdot\xi' + t\phi(\xi')\bigr)\, g(\xi')\, d\xi', \\
+\mathcal{R}(x', t) &:= \int_{\R^{n-1}} e\bigl(x'\cdot\xi' + t\phi(\xi')\bigr)\, g(\xi')\, J_{\delta, \mathrm{rem}}(\xi', t)\, d\xi'.
+\end{align*}
+
+\emph{Step 1: Lower bound on $M_{\mathrm{main}}$.} Since $c_\delta \neq 0$ and $A_\delta(t) \ge (11.1 T)^{-\delta-1}$ for all $|t| \le T$ by~\eqref{eq:A-lower}, pulling $|c_\delta A_\delta(t)|^2$ outside the integral gives
+\begin{multline*}
+\int_{\R^n} |M_{\mathrm{main}}(x', x_n - t_0)|^2 w(x', x_n)\, dx'\, dx_n \\
+\;\gtrsim_\delta\; T^{-2 - 2\delta} \int_{\R^{n-1}}\int_{\R} \Biggl|\int_{\R^{n-1}} e\bigl(x'\cdot\xi' + t\phi(\xi')\bigr)\, g(\xi')\, d\xi'\Biggr|^2 w(x', t_0 + t)\, dt\, dx'.
+\end{multline*}
+Expanding both squares and integrating in $(x', t) \in \R^{n-1}\times\R$ using $\int_{\R} \tilde{\chi}(u/Z) e(u\alpha)\,du = Z\tilde{\eta}(Z\alpha)$ (by evenness of $\tilde{\chi}$), the right-hand integral equals
+\begin{equation}\label{eq:kernel-expand}
+\sum_{\zeta, \zeta' \in B} \int_{\R^{n-1}}\int_{\R^{n-1}} g(\xi')\, g(\tilde{\xi}')\, K_{\zeta, \zeta'}(\xi', \tilde{\xi}')\, d\xi'\, d\tilde{\xi}',
+\end{equation}
+where for $\zeta = (b, \tau)$ and $\zeta' = (b', \tau')$,
+\begin{align*}
+K_{\zeta, \zeta'}(\xi', \tilde{\xi}')
+&:= Y^{n-1} T\, \tilde{\eta}\bigl(Y(\xi_1 - \tilde{\xi}_1 + h(b - b'))\bigr) \\
+&\qquad \times \tilde{\eta}\Bigl(T\Bigl(\phi(\xi') - \phi(\tilde{\xi}') + \frac{1}{2} h^2(\tau - \tau')\Bigr)\Bigr)
+\prod_{j=2}^{n-1} \tilde{\eta}\bigl(Y(\xi_j - \tilde{\xi}_j)\bigr).
+\end{align*}
+Because $g \ge 0$ and $\tilde{\eta} \ge 0$ everywhere, every summand and integrand in~\eqref{eq:kernel-expand} is nonnegative. Substituting~\eqref{eq:g-def} and restricting the sum to tuples $(a, a', \zeta, \zeta') \in A^2 \times B^2$ satisfying $P(a) + \zeta = P(a') + \zeta'$ (i.e., $a - a' + b - b' = 0$ and $a^2 - (a')^2 + \tau - \tau' = 0$), write $\xi' = hae_1 + u$ and $\tilde{\xi}' = ha'e_1 + \tilde{u}$ on the support of $\phi_1(Y(\xi_1 - ha))\prod_{j\ge 2}\phi_1(Y\xi_j)$ and its counterpart for $a'$. Then $|u_j|, |\tilde{u}_j| \le \frac{z_0}{2Y}$ for all $1 \le j \le n-1$, so:
+\begin{itemize}
+\item $|Y(\xi_1 - \tilde{\xi}_1 + h(b - b'))| = |Y(u_1 - \tilde{u}_1)| \le z_0$;
+\item $|Y(\xi_j - \tilde{\xi}_j)| = |Y(u_j - \tilde{u}_j)| \le z_0$ for $2 \le j \le n-1$;
+\item by~\eqref{eq:sphere-taylor}, $\phi(\xi') - \phi(\tilde{\xi}') + \frac{1}{2} h^2(\tau - \tau') = h(a u_1 - a'\tilde{u}_1) + \frac{1}{2}(|u|^2 - |\tilde{u}|^2) + r(\xi') - r(\tilde{\xi}')$, so using $|a|, |a'| \le 1$,~\eqref{eq:ball-scales}, and $|\xi'|, |\tilde{\xi}'| \le 2h$,
+\begin{align*}
+T\Bigl|\phi(\xi') - \phi(\tilde{\xi}') + \frac{1}{2} h^2(\tau - \tau')\Bigr|
+&\le T h \cdot \frac{z_0}{Y} + \frac{1}{2} T (n-1) \frac{z_0^2}{4Y^2} + \frac{1}{3} T (2h)^4 \\
+&= \frac{1}{2} z_0 + \frac{(n-1)z_0^2}{32} H^{-1} + \frac{1}{3} H^{-1} \;\le\; z_0
+\end{align*}
+provided $H \ge H_1(n) := \lceil \frac{(n-1)z_0^2 + 11}{16 z_0} \rceil$.
+\end{itemize}
+Consequently, by~\eqref{eq:eta-lower}, $K_{\zeta, \zeta'}(\xi', \tilde{\xi}') \ge \kappa_1^n Y^{n-1} T$ on the entire support of each energy-contributing summand. Integrating over the sub-box $|u_j|, |\tilde{u}_j| \le \frac{z_0}{4Y}$ where $\phi_1 \equiv 1$ gives
+\begin{equation}\label{eq:Mmain-lower}
+\|M_{\mathrm{main}}\|_{L^2(w)}^2
+\;\gtrsim_{n,\delta}\; T^{-2 - 2\delta} \cdot E(A, B) \cdot Y^{n-1} T \cdot \Bigl(\frac{z_0}{2Y}\Bigr)^{2(n-1)}
+\;\gtrsim_{n,\delta}\; \frac{E(A, B)}{Y^{n-1} T^{1 + 2\delta}}.
+\end{equation}
+
+\emph{Step 2: Upper bound on $\mathcal{R}$.} Split $J_{\delta, \mathrm{rem}}(\xi', t)$ at $\sigma = 1/2$:
+\[
+\bigl|J_{\delta, \mathrm{rem}}(\xi', t)\bigr|
+\;\le\; \int_0^{1/2} \sigma^\delta \Bigl|\Bigl(1 - \frac{\sigma}{c(\xi')}\Bigr)^\delta - 1\Bigr|\, \Bigl|\phi_2\Bigl(\frac{T}{10}\sigma\Bigr)\Bigr|\, d\sigma
+\;+\; 2 \int_{1/2}^\infty \sigma^\delta \Bigl|\phi_2\Bigl(\frac{T}{10}\sigma\Bigr)\Bigr|\, d\sigma.
+\]
+For $0 \le \sigma \le 1/2$, we have $\frac{\sigma}{c(\xi')} \le \frac{1}{2\sqrt{3}} < \frac{1}{3}$, so $1 - \frac{\sigma}{c(\xi')} \in [2/3, 1]$. By the Mean Value Theorem applied to $u \mapsto u^\delta$ on $[2/3, 1]$, $\bigl|(1 - \sigma/c(\xi'))^\delta - 1\bigr| \lesssim_\delta \sigma$ for all $\delta \ge 0$. Substituting $v = \frac{T}{10}\sigma$ in the first integral and using the Schwartz decay of $\phi_2$ in the second yields
+\[
+\bigl|J_{\delta, \mathrm{rem}}(\xi', t)\bigr| \;\lesssim_\delta\; T^{-2 - \delta} \qquad\text{uniformly for } |\xi'| \le 1/4,\; |t| \le T.
+\]
+Since $\int_{\R^{n-1}} g(\xi')\,d\xi' \lesssim_n (\#A) Y^{-(n-1)}$, we obtain pointwise $|\mathcal{R}(x', t)| \lesssim_{n,\delta} (\#A) Y^{-(n-1)} T^{-2-\delta}$ on $\supp w$. Integrating against $w$ via~\eqref{eq:w-ball-bounds} gives
+\[
+\|\mathcal{R}\|_{L^2(w)}^2
+\;\lesssim_{n,\delta}\; \frac{(\#A)^2}{Y^{2(n-1)} T^{4 + 2\delta}} \cdot Y^{n-1} T L \#B
+\;=\; \frac{(\#A)^2 L \#B}{Y^{n-1} T^{3 + 2\delta}}.
+\]
+Comparing with~\eqref{eq:Mmain-lower} and using Proposition~\ref{prop:cfkozz}(iii) and Remark~\ref{rem:alpha0} ($\#A \le 3H$, $T = 16 H^3$),
+\begin{equation}\label{eq:R-ratio-ball}
+\frac{\|\mathcal{R}\|_{L^2(w)}^2}{\|M_{\mathrm{main}}\|_{L^2(w)}^2}
+\;\lesssim_{n,\delta}\; \frac{(\#A)^2 L \#B}{T^2 E(A, B)}
+\;\le\; \frac{\#A}{T^2 H^{\alpha_0}}
+\;\lesssim\; H^{-5 - \alpha_0}.
+\end{equation}
+Hence for $H \ge H_2(n, \delta)$, $\|\mathcal{R}\|_{L^2(w)} \le \frac{1}{4}\|M_{\mathrm{main}}\|_{L^2(w)}$, and~\eqref{eq:M-R-decomp} gives
+\begin{equation}\label{eq:Sdelta-f-lower}
+\|S^\delta f\|_{L^2(w)}^2 \;\gtrsim_{n,\delta}\; \frac{E(A, B)}{Y^{n-1} T^{1 + 2\delta}}.
+\end{equation}
+
+\subsection{Spatial cutoff error and completion of the proof}
+
+We now verify that replacing $f$ by $f_{\mathrm{tr}} = \psi(x') f$ changes $\|S^\delta f\|_{L^2(w)}$ negligibly. Recall~\eqref{eq:f-phys-ball} and apply Lemma~\ref{lem:ibp} with $d = n - 1$, $K_0 = \supp g \subset B_{2h}^{n-1}$, $\theta = \phi$, and $a(\xi') = c(\xi')^{-\delta} g(\xi')$:
+\begin{itemize}
+\item On $B_{2h}^{n-1}$, $|\nabla\phi(\xi')| = |\xi'|/\sqrt{1 - |\xi'|^2} \le 4h = H^{-1} \le (40\sqrt{n-1})^{-1}$ once $H \ge 40\sqrt{n-1}$;
+\item Since $\phi$ and $c(\cdot)^{-\delta}$ are $C^\infty$ on $\overline{B_{1/4}^{n-1}}$, all derivatives of $\phi$ are bounded by constants $B_k$ depending only on $k$, and by the Leibniz rule $|\partial_{\xi_m}^j (c(\xi')^{-\delta} g(\xi'))| \lesssim_{j,\delta} Y^j$ (as $Y \ge 1$);
+\item $|K_0| \le (\#A)(z_0/Y)^{n-1} \lesssim_n (\#A) Y^{-(n-1)}$.
+\end{itemize}
+Thus Lemma~\ref{lem:ibp} gives, for every integer $N \ge n$ and every $|x'| \ge 15T$, $|x_n| \le T/10$,
+\[
+\bigl|f(x', x_n)\bigr| \;\lesssim_{N, n, \delta}\; \frac{\#A}{T Y^{n-1}} \Bigl(\frac{Y}{|x'|}\Bigr)^N.
+\]
+Squaring and integrating over $|x'| \ge 15T$ and $|x_n| \le T/10$ (using $2N - n + 2 \ge 2$) yields
+\[
+\|f - f_{\mathrm{tr}}\|_{L^2(\R^n)}^2
+\;\lesssim_{N, n, \delta}\; T \cdot \frac{(\#A)^2}{T^2 Y^{2(n-1)}} \cdot Y^{2N} \int_{15T}^\infty r^{-2N + n - 2}\, dr
+\;\lesssim_{N, n, \delta}\; \frac{(\#A)^2 T^{n-2}}{Y^{2(n-1)}} \Bigl(\frac{Y}{T}\Bigr)^{2N}.
+\]
+Because $0 \le (1 - |\xi|^2)_+^\delta \le 1$, Plancherel gives $\|S^\delta\|_{L^2 \to L^2} = 1$, and hence by~\eqref{eq:w-ball-bounds},
+\[
+\|S^\delta(f - f_{\mathrm{tr}})\|_{L^2(w)}^2
+\;\le\; \|w\|_\infty\, \|f - f_{\mathrm{tr}}\|_{L^2(\R^n)}^2
+\;\lesssim_{N, n, \delta}\; \frac{(\#A)^2 (\#B)^2 T^{n-2}}{Y^{2(n-1)}} \Bigl(\frac{Y}{T}\Bigr)^{2N}.
+\]
+Comparing with~\eqref{eq:Sdelta-f-lower} using $E(A, B) \ge L \#A \#B \ge 1$, $\#A \le 3H$, $\#B \le 3 H^{1 + \gamma_0}$ (Remark~\ref{rem:alpha0}), $Y = 8 H^2$, $T = 16 H^3$, and $Y/T = (2H)^{-1}$, we find
+\[
+\frac{\|S^\delta(f - f_{\mathrm{tr}})\|_{L^2(w)}^2}{\|S^\delta f\|_{L^2(w)}^2}
+\;\lesssim_{N, n, \delta}\; \frac{(\#A)^2 (\#B)^2 T^{n - 1 + 2\delta}}{Y^{n-1}} \Bigl(\frac{Y}{T}\Bigr)^{2N}
+\;\lesssim_{N, n, \delta}\; H^{4 + 2\gamma_0 + (n - 1) + 6\delta - 2N}.
+\]
+Fixing the integer $N := \max\bigl(n,\, \lceil \frac{n + 5}{2} + \gamma_0 + 3\delta \rceil\bigr) \ge n$, the right-hand side is $\lesssim_{n,\delta} H^{-2}$. Thus for $H \ge H_3(n, \delta)$, $\|S^\delta(f - f_{\mathrm{tr}})\|_{L^2(w)} \le \frac{1}{2}\|S^\delta f\|_{L^2(w)}$, and therefore
+\begin{equation}\label{eq:Sdelta-ftr-lower}
+\|S^\delta f_{\mathrm{tr}}\|_{L^2(w)}^2 \;\gtrsim_{n,\delta}\; \frac{E(A, B)}{Y^{n-1} T^{1 + 2\delta}} \;>\; 0.
+\end{equation}
+In particular, both $f_{\mathrm{tr}}$ and $w$ are nonzero.
+
+Finally, we bound the right-hand side of~\eqref{eq:ball-bound}. Since $\supp f_{\mathrm{tr}} \subset \{|x_n| \le T/10\}$ and $\supp w \subset \{9T \le x_n \le 11T\}$, every $x \in \supp f_{\mathrm{tr}}$ satisfies $\operatorname{dist}(x, \supp w) \ge 8.9 T$. Applying Lemma~\ref{lem:mrect-sep} with $D = 8.9 T$ together with~\eqref{eq:w-ball-bounds} and~\eqref{eq:B-L-bound} yields, for every $s \in [1, \infty)$ and every $x \in \supp f_{\mathrm{tr}}$,
+\begin{align*}
+\bigl(M_{\mathrm{rect}}(w^s)(x)\bigr)^{1/s}
+&\le (\#B)^{2(1 - 1/s)} \Bigl(\frac{\sqrt{n}}{8.9 T} \cdot C_{\mathrm{x}} \sqrt{n}\, T L \#B\Bigr)^{1/s} \\
+&\le \max(1, C_{\mathrm{x}} n) \cdot L \#B \cdot \Bigl(\frac{\#B}{L}\Bigr)^{1 - 1/s}
+\;\le\; 3 \max(1, C_{\mathrm{x}} n) \cdot L \#B \cdot H^{1 - 1/s},
+\end{align*}
+where $C_{\mathrm{x}} \ge 1$ is the absolute constant in~\eqref{eq:w-ball-bounds}. Notice that $L$ cancels completely in the factor $(\#B / L)^{1 - 1/s} \le (3H)^{1 - 1/s}$, and the prefactor $3\max(1, C_{\mathrm{x}} n)$ is independent of $s$. Integrating against $|f_{\mathrm{tr}}|^2 \le |f|^2$ and using~\eqref{eq:f-L2-ball} gives
+\begin{equation}\label{eq:rhs-ball}
+\int_{\R^n} |f_{\mathrm{tr}}(x)|^2 \bigl(M_{\mathrm{rect}}(w^s)(x)\bigr)^{1/s}\, dx
+\;\lesssim_{n,\delta}\; \frac{\#A}{Y^{n-1} T} \cdot L \#B \cdot H^{1 - 1/s}.
+\end{equation}
+Dividing~\eqref{eq:Sdelta-ftr-lower} by~\eqref{eq:rhs-ball} and applying Proposition~\ref{prop:cfkozz}(iii) (recalling $T = 16 H^3$ and $2^k = H^{\alpha_0}$) yields
+\begin{equation}\label{eq:ball-H-bound}
+\frac{\int_{\R^n} |S^\delta f_{\mathrm{tr}}|^2 w}{\int_{\R^n} |f_{\mathrm{tr}}|^2 (M_{\mathrm{rect}}(w^s))^{1/s}}
+\;\gtrsim_{n,\delta}\; T^{-2\delta} H^{-(1 - 1/s)} \frac{E(A, B)}{L \#A \#B}
+\;\gtrsim_{n,\delta}\; H^{\alpha_0 - 6\delta - (1 - 1/s)}.
+\end{equation}
+
+Set $\kappa_0 := 21 \cdot 16 = 336$, so that $\supp f_{\mathrm{tr}}, \supp w \subset B_{21T} = B_{\kappa_0 H^3}$. Along the sequence $R_k := \kappa_0 C^{3k} = \kappa_0 H^3$ ($k \in 2^{\N}$ sufficiently large depending on $n, \delta$), we have $H = (R_k/\kappa_0)^{1/3}$, and~\eqref{eq:ball-H-bound} gives the exponent $\frac{\alpha_0 - 6\delta - (1-1/s)}{3}$. For an arbitrary radius $R \ge R_0(n, \delta)$ (where $R_0(n,\delta) := \kappa_0 C^{3 k_0}$ with $k_0 \in 2^{\N}$ large enough that $H = C^{k_0}$ clears all thresholds above), choose the unique $k \in 2^{\N}$ such that
+\[
+\kappa_0 C^{3k} \;\le\; R \;<\; \kappa_0 C^{6k}.
+\]
+Then $f_{\mathrm{tr}}, w \in C_c^\infty(B_{\kappa_0 C^{3k}}) \subseteq C_c^\infty(B_R)$, while $H = C^k > (R/\kappa_0)^{1/6}$. Since $0 < \alpha_0 - 6\delta - (1 - 1/s) \le \alpha_0 \le 1$ and $\kappa_0 > 1$, we have $\kappa_0^{-(\alpha_0 - 6\delta - (1 - 1/s))/6} \ge \kappa_0^{-1/6}$, so~\eqref{eq:ball-H-bound} yields~\eqref{eq:ball-bound} with a constant $c(n,\delta) > 0$ independent of $s$. This completes the proof of Theorem~\ref{thm:ball}. \qed
+
+\section{Proof of Theorem~\ref{thm:general} (Universal \texorpdfstring{$C^{2,\beta}$}{C\^{}\{2,beta\}} Domains and Convex Bodies)}\label{sec:general}
+
+We now adapt the construction of Section~\ref{sec:ball} to arbitrary domains and convex bodies with a curved $C^{2,\beta}$ boundary patch.
+
+\subsection{Reduction to normalized local graph coordinates}
+
+First, observe that for any bounded measurable multiplier $m : \R^n \to \mathbb{C}$, any $p_0 \in \R^n$, and any orthogonal transformation $U \in O(n)$, setting $\tilde{m}(\eta) := m(p_0 + U^{-1}\eta)$ and relating $(f, w)$ to $(\tilde{f}, \tilde{w})$ by $f(x) = e(x\cdot p_0)\tilde{f}(Ux)$ and $w(x) = \tilde{w}(Ux)$ preserves $C_c^\infty(B_R)$ membership, nonnegativity of $w$, and both integrals in~\eqref{eq:omega-bound} and~\eqref{eq:K-bound} identically: indeed, $|S_m f(x)| = |S_{\tilde{m}}\tilde{f}(Ux)|$, $|f(x)| = |\tilde{f}(Ux)|$, and $M_{\mathrm{rect}}(w^s)(x) = M_{\mathrm{rect}}(\tilde{w}^s)(Ux)$ because $U \in O(n)$ permutes $\mathcal{R}_x$ bijectively onto $\mathcal{R}_{Ux}$ and preserves Lebesgue measure.
+
+Thus, in both parts~(a) and~(b) of Theorem~\ref{thm:general}, after translating $p_0$ to the origin and applying a rotation in $O(n)$ (first aligning the inward unit normal with $e_n$, then diagonalizing $D^2\phi(0)$ within $\R^{n-1}$), we may assume without loss of generality that there exist $r_0, a_0 > 0$ and a function $\phi \in C^{2,\beta}(B_{r_0}^{n-1})$ such that:
+\begin{enumerate}
+\item $\Omega \cap (B_{r_0}^{n-1} \times (-a_0, a_0)) = \{(\xi', \xi_n) : |\xi'| < r_0,\, \phi(\xi') < \xi_n < a_0\}$ (with $\Omega = \intt(K)$ in part~(b));
+\item $\phi(0) = 0$, $\nabla\phi(0) = 0$, and
+\begin{equation}\label{eq:phi-quad}
+\phi(\xi') = q(\xi') + r(\xi'), \qquad q(\xi') := \sum_{j=1}^{n-1} \frac{\mu_j}{2}\xi_j^2, \qquad |r(\xi')| \le C_\phi |\xi'|^{2+\beta}
+\end{equation}
+for $|\xi'| < r_0$, where $\mu_1 \neq 0$ (as $D^2\phi(0) \neq 0$) and $C_\phi \ge 1$.
+\end{enumerate}
+In part~(a), since modifying the Lebesgue measurable set $\Omega$ on a Lebesgue null set outside $B_{r_0}^{n-1} \times (-a_0, a_0)$ leaves both property~(1) and the $L^2(\R^n)$ Fourier multiplier $S_\Omega$ unchanged, we replace $\Omega$ outside $B_{r_0}^{n-1} \times (-a_0, a_0)$ by a Borel representative agreeing almost everywhere; since the local epigraph in~(1) is open, $\Omega$ is then a Borel set, so every vertical section $u \mapsto \one_\Omega(\xi', u)$ is Borel measurable for every $\xi' \in \R^{n-1}$, and hence so is the shifted section $\sigma \mapsto \one_\Omega(\xi', \phi(\xi') + \sigma)$ for every $\xi' \in B_{r_0}^{n-1}$. Choose $r_1 \in (0, r_0)$ and $a_1 \in (0, a_0/2]$ small enough that $|\phi(\xi')| \le a_0/4$ for all $|\xi'| \le r_1$.
+
+In part~(a), we set $r_2 := r_1$, $a_2 := a_1$, and $c_K(0) := 1$. In part~(b), where $K \subset \R^n$ is a compact convex body with $0 \in \intt(K)$ in the original coordinates, let $G(\xi', \xi_n) := \phi(\xi') - \xi_n$ define $\partial K$ in the shifted/rotated coordinates and set $G_{\mathrm{orig}}(\zeta) := G(U(\zeta - p_0))$ near $p_0$, so that $N_0 := \nabla G_{\mathrm{orig}}(p_0)$ is the outward unit normal to $\partial K$ at $p_0$. We verify the local regularity of $\tilde{\rho}_K(\xi) := \rho_K(p_0 + U^{-1}\xi)$ near $\xi = 0$. Since $0 \in \intt(K)$ in original coordinates, there exists $r_* > 0$ such that the closed ball $\overline{B_{r_*}(0)} \subset K$. By convexity of $K$, $(y - p_0)\cdot N_0 \le 0$ for all $y \in K$; taking $y = r_* N_0 \in \overline{B_{r_*}(0)} \subset K$ gives $p_0 \cdot N_0 \ge r_* > 0$. The gauge $\rho_K$ satisfies the implicit equation $G_{\mathrm{orig}}(\rho_K(\zeta)^{-1}\zeta) = 0$ near $p_0$, with $\partial_\lambda\bigl[G_{\mathrm{orig}}(\lambda^{-1}\zeta)\bigr]|_{(\zeta,\lambda)=(p_0,1)} = -p_0 \cdot N_0 \le -r_* < 0$. By the $C^2$ Implicit Function Theorem, $\tilde{\rho}_K$ is $C^2$ (indeed $C^{2,\beta}$) in a neighborhood of $0$, with $\tilde{\rho}_K(\xi', \phi(\xi')) = 1$ and
+\[
+c_K(\xi') := -\partial_{\xi_n} \tilde{\rho}_K(\xi', \phi(\xi')) \in C^1(B_{r_1}^{n-1}),
+\qquad
+c_K(0) = \frac{1}{p_0 \cdot N_0} > 0
+\]
+(shrinking $a_1 > 0$ and then $r_1 > 0$ if needed so that $\tilde{\rho}_K$ is $C^2$ on $\overline{B_{r_1}^{n-1}} \times [-a_1, a_1]$ and $|\phi(\xi')| \le a_1/2$ on $\overline{B_{r_1}^{n-1}}$). By Taylor's theorem in $\sigma$ with $C^2$ remainder and Lipschitz continuity of $c_K$, there exist $r_2 \in (0, r_1]$ and $a_2 \in (0, a_1/2]$ such that uniformly for $|\xi'| \le r_2$ and $0 \le \sigma \le a_2$,
+\begin{equation}\label{eq:rho-taylor}
+\begin{aligned}
+1 - \tilde{\rho}_K\bigl(\xi', \phi(\xi') + \sigma\bigr)
+&= c_K(\xi')\sigma + O_K(\sigma^2)
+= c_K(0)\sigma\bigl(1 + E_K(\xi', \sigma)\bigr), \\
+|E_K(\xi', \sigma)| &\le C_K(|\xi'| + \sigma) \le C_K(r_2 + a_2) \le \frac{1}{2}.
+\end{aligned}
+\end{equation}
+Notice that replacing $1 - \tilde{\rho}_K$ by $1 - \tilde{\rho}_K^2 = (1 + \tilde{\rho}_K)(1 - \tilde{\rho}_K)$ merely multiplies $c_K(0)$ by $2$ and preserves~\eqref{eq:rho-taylor}. Note also that in both parts~(a) and~(b), the multiplier $m(\xi)$ satisfies $0 \le m(\xi) \le 1$ everywhere (hence $\|S_m\|_{L^2 \to L^2} \le 1$), $m(\xi', \phi(\xi') + \sigma) = 0$ for $-a_2 \le \sigma < 0$ (since $|\phi(\xi')| \le a_0/4$ and $a_2 \le a_0/2$), and $m(\xi', \phi(\xi') + \sigma) = 1$ for $0 < \sigma \le a_2$ when $\delta = 0$.
+
+\subsection{Quadratic-phase construction for \texorpdfstring{$C^{2,\beta}$}{C\^{}\{2,beta\}} boundaries}
+
+Fix $\eta := 2/\beta \ge 2$, and let $c_T := 1$, $c_Y := \max(2, 2|\mu_1|)$, and $c_h := (2c_Y)^{-1}$. Given $k \in 2^{\N}$ with $H = C^k$ sufficiently large (depending on $\Omega$ or $K, \delta$), let $A, B, L = L_k$ be given by Proposition~\ref{prop:cfkozz}, and set
+\begin{equation}\label{eq:gen-scales}
+h := c_h H^{-\eta},
+\qquad
+Y := c_Y \frac{H}{h} = \frac{c_Y}{c_h} H^{1 + \eta},
+\qquad
+T := \frac{H}{h^2} = \frac{1}{c_h^2} H^{1 + 2\eta},
+\qquad
+t_0 := 10T.
+\end{equation}
+Since $\eta \ge 2 > 1$, these scales satisfy
+\[
+\frac{YH}{T} = c_Y H h = \frac{1}{2} H^{1 - \eta} \le \frac{1}{2} \le 1,
+\qquad
+h^2 T = H,
+\qquad
+\frac{Y}{T} = c_Y h = \frac{1}{2} H^{-\eta},
+\]
+and crucially, for $|\xi'| \le 2h$,
+\begin{equation}\label{eq:tr-small}
+t_0 |r(\xi')| \;\le\; 10 C_\phi T (2h)^{2 + \beta} \;=\; 10 C_\phi 2^{2+\beta} c_h^\beta\, H^{1 - \beta\eta} \;\lesssim_\phi\; H^{-1},
+\end{equation}
+because $\beta\eta = 2$.
+
+Define the weight $w \in C_c^\infty(\R^n)$ by~\eqref{eq:w-def} with $\mu = \mu_1 \neq 0$ and the scales~\eqref{eq:gen-scales}. By Lemma~\ref{lem:xray}, $\supp w \subset [-Y, Y]^{n-1}\times[9T, 11T] \subset B_{12T}$ (for $H$ large enough that $\sqrt{n-1}\,Y \le T$), $\|w\|_\infty \le (\#B)^2$, $\|Xw\|_\infty \lesssim_{\mu_1} \sqrt{n}\, T L \#B$, and $\int_{\R^n} w \lesssim_{\mu_1, n} Y^{n-1} T L \#B$.
+
+Define $g(\xi')$ exactly as in~\eqref{eq:g-def}. Since $\frac{z_0}{2Y} = \frac{z_0}{2 c_Y}\frac{h}{H} \le \frac{1}{8}\frac{h}{H}$, the summands of $g$ are pairwise disjointly supported and $\supp g \subset B_{2h}^{n-1} \subset B_{r_2}^{n-1}$ for $H$ sufficiently large. Now define $f \in \Schw(\R^n)$ using the \emph{smooth quadratic phase} $q(\xi') = \sum_{j=1}^{n-1} \frac{\mu_j}{2}\xi_j^2$ instead of $\phi(\xi')$:
+\begin{equation}\label{eq:fhat-gen}
+\widehat{f}(\xi', \xi_n) := e\bigl(-t_0 q(\xi')\bigr)\, g(\xi')\, \phi_2\Bigl(\frac{T}{10}\bigl(\xi_n - q(\xi')\bigr)\Bigr),
+\end{equation}
+and set $f_{\mathrm{tr}}(x', x_n) := \psi(x') f(x', x_n)$ with $\psi \in C_c^\infty(B_{20T}^{n-1})$ satisfying $0 \le \psi \le 1$ and $\psi \equiv 1$ on $B_{15T}^{n-1}$. Exactly as in Section~\ref{sec:ball}, inverting in $\xi_n$ first gives
+\[
+f(x', x_n) = \frac{10}{T}\, \psi_2\Bigl(\frac{10 x_n}{T}\Bigr) \int_{\R^{n-1}} e\bigl(x'\cdot\xi' + (x_n - t_0)q(\xi')\bigr)\, g(\xi')\, d\xi',
+\]
+so $\supp f \subset \{|x_n| \le T/10\}$, $\supp f_{\mathrm{tr}} \subset B_{21T}$, $|f_{\mathrm{tr}}| \le |f|$, and $\|f\|_{L^2(\R^n)}^2 \lesssim_n (\#A) Y^{-(n-1)} T^{-1}$.
+
+\subsection{Evaluation of \texorpdfstring{$S_m f$}{S\_m f}, remainder control, and spatial cutoff}
+
+Let $S_m$ denote $S_\Omega$ ($\delta = 0$, with $c_K(0) = 1$, $r_2 = r_1$, $a_2 = a_1$) in part~(a), or $S_K^\delta$ ($\delta \ge 0$) in part~(b). For $(x', t_0 + t) \in \supp w$ ($|t| \le T$), substituting $\xi_n = \phi(\xi') + \sigma = q(\xi') + r(\xi') + \sigma$ yields
+\[
+(S_m f)(x', t_0 + t) = \int_{\R^{n-1}} e\bigl(x'\cdot\xi' + t\phi(\xi')\bigr)\, g(\xi')\, \widetilde{J}_\delta(\xi', t)\, d\xi',
+\]
+where
+\[
+\widetilde{J}_\delta(\xi', t) := e\bigl(t_0 r(\xi')\bigr) \int_{\R} m\bigl(\xi', \phi(\xi') + \sigma\bigr)\, e\bigl((t_0 + t)\sigma\bigr)\, \phi_2\Bigl(\frac{T}{10}\bigl(\sigma + r(\xi')\bigr)\Bigr)\, d\sigma.
+\]
+We compare $\widetilde{J}_\delta(\xi', t)$ with the $\xi'$-independent main term $c_K(0)^\delta c_\delta A_\delta(t) = c_K(0)^\delta \int_0^\infty \sigma^\delta e((t_0+t)\sigma) \phi_2(\frac{T}{10}\sigma)\,d\sigma$ from Lemma~\ref{lem:laplace}. Write $\widetilde{J}_{\delta, \mathrm{rem}}(\xi', t) := \widetilde{J}_\delta(\xi', t) - c_K(0)^\delta c_\delta A_\delta(t)$.
+
+For $H$ sufficiently large so that $\frac{T}{10}|r(\xi')| \le 1$ on $|\xi'| \le 2h$ (which follows from~\eqref{eq:tr-small}), we bound $|\widetilde{J}_{\delta, \mathrm{rem}}(\xi', t)|$ in four elementary pieces:
+\begin{enumerate}
+\item \emph{Region $|\sigma| \ge a_2$.} Since $0 \le m \le 1$ and $\frac{T}{10}|r(\xi')| \le 1$, Schwartz decay of $\phi_2$ gives
+\[
+\int_{|\sigma| \ge a_2} \Bigl|\phi_2\Bigl(\frac{T}{10}\bigl(\sigma + r(\xi')\bigr)\Bigr)\Bigr|\, d\sigma + c_K(0)^\delta \int_{a_2}^\infty \sigma^\delta \Bigl|\phi_2\Bigl(\frac{T}{10}\sigma\Bigr)\Bigr|\, d\sigma \;\lesssim_{K, a_2, \delta}\; T^{-2 - \delta}.
+\]
+\item \emph{Region $-a_2 \le \sigma < 0$.} Here $m(\xi', \phi(\xi') + \sigma) = 0$ identically, contributing $0$.
+\item \emph{Phase and shift perturbations on $0 < \sigma \le a_2$.} (The single point $\sigma = 0$ has measure zero.) Using $m(\xi', \phi(\xi') + \sigma) \lesssim_{K,\delta} \sigma^\delta$ on $(0, a_2]$ (from~\eqref{eq:rho-taylor}, or $m \equiv 1$ when $\delta = 0$), $|e(t_0 r(\xi')) - 1| \le 2\pi t_0|r(\xi')| \lesssim_{\phi,\beta} H^{-1}$ by~\eqref{eq:tr-small}, and the Mean Value Theorem bound
+\[
+\Bigl|\phi_2\Bigl(\frac{T}{10}\bigl(\sigma + r(\xi')\bigr)\Bigr) - \phi_2\Bigl(\frac{T}{10}\sigma\Bigr)\Bigr|
+\;\le\; \frac{T}{10}|r(\xi')| \sup_{|v - \frac{T}{10}\sigma| \le 1} |\phi_2'(v)|
+\;\lesssim_{\phi,\beta,\delta}\; H^{-1} \Bigl(1 + \frac{T}{10}\sigma\Bigr)^{-2 - \delta},
+\]
+replacing $e(t_0 r(\xi'))\phi_2(\frac{T}{10}(\sigma + r(\xi')))$ by $\phi_2(\frac{T}{10}\sigma)$ incurs an error of size $\lesssim_{K,\delta,\phi,\beta} H^{-1} T^{-1 - \delta}$.
+\item \emph{Amplitude perturbation on $0 < \sigma \le a_2$.} When $\delta = 0$, $m(\xi', \phi(\xi') + \sigma) = 1 = c_K(0)^0 \sigma^0$ identically on $(0, a_2]$, so the error is $0$. When $\delta > 0$,~\eqref{eq:rho-taylor} and the Mean Value Theorem on $[1/2, 3/2]$ yield $\bigl|m(\xi', \phi(\xi')+\sigma) - c_K(0)^\delta \sigma^\delta\bigr| \lesssim_{K,\delta} \sigma^\delta (h + \sigma)$, whose integral against $|\phi_2(\frac{T}{10}\sigma)|\,d\sigma$ is bounded by $\lesssim_{K,\delta} (h + T^{-1}) T^{-1-\delta} \lesssim_{\phi,\beta} H^{-\eta} T^{-1-\delta} \le H^{-1} T^{-1-\delta}$.
+\end{enumerate}
+Combining these four pieces yields the uniform bound
+\begin{equation}\label{eq:Jrem-gen}
+\bigl|\widetilde{J}_{\delta, \mathrm{rem}}(\xi', t)\bigr| \;\lesssim_{K,\delta,\phi,\beta}\; H^{-1} T^{-1 - \delta}
+\qquad\text{for all } |\xi'| \le 2h,\; |t| \le T.
+\end{equation}
+
+Decompose $(S_m f)(x', t_0 + t) = M_{\mathrm{main}}(x', t) + \mathcal{R}(x', t)$ with $M_{\mathrm{main}}(x', t) := c_K(0)^\delta c_\delta A_\delta(t) \int e(x'\cdot\xi' + t\phi(\xi')) g(\xi')\,d\xi'$. (Here and below, implicit constants labeled by $K,\phi,\beta$ depend on the chosen boundary patch and $\beta$, and in part~(a) simply on the chosen patch of $\Omega$ and $\beta$.)
+\begin{itemize}
+\item \emph{Main term.} Pulling the uniform lower bound $|c_K(0)^\delta c_\delta A_\delta(t)|^2 \ge c_K(0)^{2\delta} |c_\delta|^2 (11.1\, T)^{-2 - 2\delta}$ (from Lemma~\ref{lem:laplace}) outside the $L^2(w)$ integral before expanding---exactly as in Step~1 of Section~\ref{sec:ball}---produces the same nonnegative kernel as in~\eqref{eq:kernel-expand} with $\frac{1}{2}h^2(\tau - \tau')$ replaced by $\frac{\mu_1}{2} h^2(\tau - \tau')$. For energy tuples $P(a) + \zeta = P(a') + \zeta'$ and $\xi' = hae_1 + u$, $\tilde{\xi}' = ha'e_1 + \tilde{u}$ with $|u_j|, |\tilde{u}_j| \le \frac{z_0}{2Y}$,~\eqref{eq:phi-quad} and~\eqref{eq:gen-scales} give
+\begin{align*}
+T\Bigl|\phi(\xi') - \phi(\tilde{\xi}') + \frac{\mu_1}{2} h^2(\tau - \tau')\Bigr|
+&\le |\mu_1| T h \cdot \frac{z_0}{Y} + \Bigl(\sum_{j=1}^{n-1} |\mu_j|\Bigr) T \frac{z_0^2}{4Y^2} + 2 C_\phi T (2h)^{2+\beta} \\
+&\le \frac{|\mu_1|}{c_Y} z_0 + O_{\phi,\beta}(H^{-1}) \;\le\; \frac{1}{2} z_0 + O_{\phi,\beta}(H^{-1}) \;\le\; z_0
+\end{align*}
+for $H$ sufficiently large (since $c_Y \ge 2|\mu_1|$ and $T h^{2+\beta} \lesssim_{\phi,\beta} H^{-1}$). Hence~\eqref{eq:Mmain-lower} holds verbatim:
+\[
+\|M_{\mathrm{main}}\|_{L^2(w)}^2 \;\gtrsim_{K,\delta,\phi,\beta}\; \frac{E(A, B)}{Y^{n-1} T^{1 + 2\delta}}.
+\]
+\item \emph{Remainder.} By~\eqref{eq:Jrem-gen} and Lemma~\ref{lem:xray}, $|\mathcal{R}(x', t)| \lesssim_{K,\delta,\phi,\beta} (\#A) Y^{-(n-1)} H^{-1} T^{-1-\delta}$ on $\supp w$, so
+\[
+\|\mathcal{R}\|_{L^2(w)}^2
+\;\lesssim_{K,\delta,\phi,\beta}\; \frac{(\#A)^2 L \#B}{Y^{n-1} H^2 T^{1 + 2\delta}}.
+\]
+Comparing with the main term via Proposition~\ref{prop:cfkozz}(iii) and $\#A \le 3H$,
+\[
+\frac{\|\mathcal{R}\|_{L^2(w)}^2}{\|M_{\mathrm{main}}\|_{L^2(w)}^2}
+\;\lesssim_{K,\delta,\phi,\beta}\; \frac{(\#A)^2 L \#B}{H^2 E(A, B)}
+\;\le\; \frac{\#A}{H^{2 + \alpha_0}}
+\;\lesssim\; H^{-1 - \alpha_0} \;\longrightarrow\; 0.
+\]
+Thus $\|S_m f\|_{L^2(w)}^2 \gtrsim_{K,\delta,\phi,\beta} E(A, B) Y^{-(n-1)} T^{-1 - 2\delta}$ for $H$ sufficiently large.
+\item \emph{Spatial cutoff.} Because $q(\xi') = \sum_{j=1}^{n-1}\frac{\mu_j}{2}\xi_j^2$ is a $C^\infty$ quadratic polynomial (with all derivatives of order $\ge 3$ identically zero and $|\nabla q(\xi')| \lesssim_\phi h \to 0$ on $B_{2h}^{n-1}$), Lemma~\ref{lem:ibp} applies directly with $\theta = q$ and $a = g$. Since $Y/T = \frac{1}{2}H^{-\eta} \le H^{-1}$ and $\|S_m\|_{L^2 \to L^2} \le 1$, choosing $N := \max\bigl(n,\, \bigl\lceil \frac{6 + 2\gamma_0 + \eta(n-1) + 2\delta(1 + 2\eta)}{2\eta} \bigr\rceil\bigr)$, for which the quotient of the squared norms is $\lesssim H^{4 + 2\gamma_0 + \eta(n-1) + 2\delta(1 + 2\eta) - 2\eta N} \le H^{-2}$ as in Section~\ref{sec:ball}, makes $\|S_m(f - f_{\mathrm{tr}})\|_{L^2(w)} \le \frac{1}{2}\|S_m f\|_{L^2(w)}$ for all large $H$, giving
+\[
+\|S_m f_{\mathrm{tr}}\|_{L^2(w)}^2 \;\gtrsim_{K,\delta,\phi,\beta}\; \frac{E(A, B)}{Y^{n-1} T^{1 + 2\delta}} \;>\; 0.
+\]
+\end{itemize}
+
+Applying Lemma~\ref{lem:mrect-sep} with $D = 8.9 T$ exactly as in Section~\ref{sec:ball} yields
+\[
+\frac{\int_{\R^n} |S_m f_{\mathrm{tr}}|^2 w}{\int_{\R^n} |f_{\mathrm{tr}}|^2 (M_{\mathrm{rect}}(w^s))^{1/s}}
+\;\gtrsim_{K,\delta,\phi,\beta}\; T^{-2\delta} H^{-(1 - 1/s)} \frac{E(A, B)}{L \#A \#B}
+\;\gtrsim_{K,\delta,\phi,\beta}\; H^{\alpha_0 - 2(1 + 2\eta)\delta - (1 - 1/s)}.
+\]
+Since $1 + 2\eta = 1 + 4/\beta$ and $\supp f_{\mathrm{tr}}, \supp w \subset B_{21T} = B_{\tilde{\kappa}_0 H^{1+4/\beta}}$ with $\tilde{\kappa}_0 := 21/c_h^2 > 1$, choosing $k \in 2^{\N}$ so that $\tilde{\kappa}_0 C^{(1 + 4/\beta)k} \le R < \tilde{\kappa}_0 C^{2(1 + 4/\beta)k}$ gives $H = C^k > (R/\tilde{\kappa}_0)^{\frac{1}{2(1+4/\beta)}}$. Because $0 < \alpha_0 - 2(1 + 4/\beta)\delta - (1 - 1/s) \le \alpha_0 \le 1$, we have $\tilde{\kappa}_0^{-(\alpha_0 - 2(1+4/\beta)\delta - (1-1/s))/(2(1+4/\beta))} \ge \tilde{\kappa}_0^{-1/(2(1+4/\beta))}$, establishing~\eqref{eq:omega-bound} (at $\delta = 0$) and~\eqref{eq:K-bound} with constants independent of $s$.
+
+Finally, suppose the boundary patch near $p_0$ is $C^\infty$. Then $\phi \in C^\infty(\overline{B_{r_2}^{n-1}})$ satisfies~\eqref{eq:phi-quad} with $\beta = 1$ (so $|r(\xi')| \le C_\phi |\xi'|^3$ for $|\xi'| \le r_2$), and in part~(b) the gauge $\tilde{\rho}_K$ is $C^\infty$ near $0$, so shrinking $r_2 > 0$ ensures $c_K \in C^\infty(\overline{B_{r_2}^{n-1}})$ with $c_K(\xi') \ge \frac{1}{2} c_K(0) > 0$; in part~(a) ($\delta = 0$), we simply set $c_K \equiv 1$. We take $\eta = 1$ ($h = c_h H^{-1}$, $Y = c_Y H/h$, $T = H/h^2 = c_h^{-2} H^3$) with explicit constants
+\[
+c_Y := \max(2, 4|\mu_1|), \qquad c_h := \min\Bigl(\frac{1}{2 c_Y},\, \frac{z_0}{64 C_\phi}\Bigr),
+\]
+and use the exact $\xi'$-phase $\widehat{f}(\xi', \xi_n) = e(-t_0\phi(\xi')) c_K(\xi')^{-\delta} g(\xi') \phi_2(\frac{T}{10}(\xi_n - \phi(\xi')))$ as in Section~\ref{sec:ball}. Observe that $YH/T = c_Y c_h \le 1/2 \le 1$ (so Lemma~\ref{lem:xray} applies), while in the energy kernel $K_{\zeta, \zeta'}$ the linear term satisfies $|\mu_1| T h z_0 / Y = \frac{|\mu_1|}{c_Y} z_0 \le \frac{1}{4} z_0$ and the cubic Taylor remainder satisfies $2 C_\phi T (2h)^3 = 16 C_\phi c_h \le \frac{1}{4} z_0$, keeping the total phase argument $\le \frac{1}{2} z_0 + O_\phi(H^{-1}) \le z_0$ for all large $H$. Moreover, in part~(b) shrinking $a_2 \in (0, a_1/2]$ ensures $1 - \tilde{\rho}_K(\xi', \phi(\xi') + \sigma) = c_K(\xi')\sigma(1 + \widetilde{E}_K(\xi', \sigma))$ with $|\widetilde{E}_K(\xi', \sigma)| \le C_K'\sigma \le 1/2$ for $|\xi'| \le r_2$, $0 \le \sigma \le a_2$, so $c_K(\xi')^{-\delta}$ cancels identically and the remainder in $J_\delta$ is $O_{K,\delta}(T^{-2-\delta})$ as in Section~\ref{sec:ball} (and $O_{a_2}(T^{-2})$ in part~(a)). Since $\phi$ and $c_K^{-\delta}$ are $C^\infty$ on $\overline{B_{r_2}^{n-1}}$, Lemma~\ref{lem:ibp} applies directly to $\theta = \phi$ and $a = c_K^{-\delta} g$, and the scale factor $1 + 4/\beta$ improves to $3$. This completes the proof of Theorem~\ref{thm:general}. \qed
+
+\begin{remark}[Scaling constraints and open questions]\label{rem:remarks}
+Two features of Theorems~\ref{thm:ball} and~\ref{thm:general} merit comment:
+\begin{enumerate}
+\item Even for the $C^\infty$ sphere, combining the parabolic phase-matching condition $Th/Y \lesssim 1$ with the sufficient Case~2 X-ray condition $YH \lesssim T$ (coming from the worst-case bound $\#B \le 3HL_k$ in Lemma~\ref{lem:xray}) under $h^2 T = H$ forces $h \lesssim H^{-1}$ and hence $T = H/h^2 \gtrsim H^3$ (rather than $H^2$). Our choice $h = \frac{1}{4}H^{-1}$, $Y = 8H^2$, $T = 16H^3$ attains this minimal order, which minimizes the Bochner--Riesz smoothing loss (maximizing the surviving factor $T^{-2\delta} \sim H^{-6\delta}$ for $\delta > 0$, while $T^{-2\delta} = 1$ at $\delta = 0$) and yields the sufficient disproof range $\delta < \alpha_0 / 6$.
+\item Since $\alpha_0 = \frac{\log 2}{\log C}$ is defined in terms of the construction constant $C$ from~\cite{CFKOZZ26} (the choice of parameters reported in~\cite[Section~5]{CFKOZZ26} gives only $\alpha_0/6 \ge 10^{-5}$, and no attempt was made there to optimize it), our result disproves the weighted $L^2$ inequality~\eqref{eq:stein-conj} on the Euclidean ball for $0 \le \delta < \alpha_0/6$. By contrast,~\eqref{eq:stein-conj} is monotone in $\delta$---via the beta-integral identity $(1 - |\xi|^2)_+^{\delta'} = \mathrm{B}(\delta+1, \delta'-\delta)^{-1}\int_0^1 (1 - t)^{\delta'-\delta-1} t^\delta (1 - |\xi|^2/t)_+^\delta\,dt$ for $\delta' > \delta \ge 0$, dilation invariance of $M$, and Minkowski's inequality---and holds for all $\delta > \frac{n-1}{2}$ (where the Bochner--Riesz kernel $K_\delta$ satisfies $|K_\delta(x)| \lesssim_{n,\delta} (1+|x|)^{-(n+1)/2-\delta} \in L^1(\R^n)$, giving $\int |S^\delta f|^2 w \lesssim_{n,\delta} \int |f|^2 (|K_\delta|*w) \lesssim_{n,\delta} \int |f|^2 Mw$ for all nonnegative Borel $w$, since polar integration bounds the centered Hardy--Littlewood maximal operator by $n\, Mw$). Hence the critical threshold
+\[
+\delta_{\mathrm{crit}}(n) := \inf\bigl\{\delta \ge 0 : \text{\eqref{eq:stein-conj} holds at } s = 1 \text{ for } S^\delta \text{ and } M\bigr\}
+\]
+exists and satisfies $\alpha_0/6 \le \delta_{\mathrm{crit}}(n) \le \frac{n-1}{2}$. Determining the exact value of $\delta_{\mathrm{crit}}(n)$, its endpoint behavior, and the corresponding critical threshold for the $(M(w^s))^{1/s}$ ($s > 1$) variant remains open (compare the positive weighted $L^2$ bounds with alternative maximal operators in~\cite{Car85,CS00}).
+\end{enumerate}
+\end{remark}
+
+\section*{Acknowledgments}
+This work was done overwhelmingly by AI models, under author's supervision and steer, variously using Anthropic's Claude, OpenAI's ChatGPT and Google's Gemini. The author assumes full responsibility for the correctness of this manuscript.
+
+\begin{thebibliography}{99}
+
+\bibitem{BCSV06}
+J.~Bennett, A.~Carbery, F.~Soria, and A.~Vargas,
+\emph{A Stein conjecture for the circle},
+Math.\ Ann.\ \textbf{336} (2006), 671--695.
+
+\bibitem{Cai25}
+H.~Cairo,
+\emph{A counterexample to the Mizohata--Takeuchi conjecture},
+preprint (2025), \href{https://arxiv.org/abs/2502.06137}{arXiv:2502.06137}.
+
+\bibitem{CFKOZZ26}
+H.~Cairo, I.~G.~Fenves, V.~Kova\v{c}, I.~Oliveira, D.~Zakharov, and R.~Zhang,
+\emph{Power loss for the local Mizohata--Takeuchi estimate on smooth hypersurfaces},
+preprint (2026), \href{https://arxiv.org/abs/2611.22465}{arXiv:2611.22465}.
+
+\bibitem{CZ25}
+H.~Cairo and R.~Zhang,
+\emph{Power loss for the Mizohata--Takeuchi conjecture on $C^k$ convex hypersurfaces},
+preprint (2025), \href{https://arxiv.org/abs/2512.08064}{arXiv:2512.08064}.
+
+\bibitem{Car85}
+A.~Carbery,
+\emph{A weighted inequality for the maximal Bochner--Riesz operator on $\mathbb{R}^2$},
+Trans.\ Amer.\ Math.\ Soc.\ \textbf{287} (1985), no.~2, 673--680.
+
+\bibitem{CS00}
+A.~Carbery and A.~Seeger,
+\emph{Weighted inequalities for Bochner--Riesz means in the plane},
+Q.\ J.\ Math.\ \textbf{51} (2000), no.~2, 155--167.
+
+\bibitem{Cor81}
+A.~C\'ordoba,
+\emph{Some remarks on the Littlewood--Paley theory},
+Rend.\ Circ.\ Mat.\ Palermo (2) Suppl.\ \textbf{1} (1981), 75--80.
+
+\bibitem{CF76}
+A.~C\'ordoba and C.~Fefferman,
+\emph{A weighted norm inequality for singular integrals},
+Studia Math.\ \textbf{57} (1976), no.~1, 97--101.
+
+\bibitem{Fef71}
+C.~Fefferman,
+\emph{The multiplier problem for the ball},
+Ann.\ of Math.\ (2) \textbf{94} (1971), no.~2, 330--336.
+
+\bibitem{Rub82}
+J.~L.~Rubio de Francia,
+\emph{Weighted norm inequalities and vector valued inequalities},
+in \emph{Harmonic Analysis} (Minneapolis, MN, 1981), Lecture Notes in Math.\ \textbf{908}, Springer, Berlin, 1982, pp.~86--101.
+
+\bibitem{Ste79}
+E.~M.~Stein,
+\emph{Some problems in harmonic analysis},
+in \emph{Harmonic Analysis in Euclidean Spaces} (Proc.\ Sympos.\ Pure Math., Williams College, 1978), Part~1, Proc.\ Sympos.\ Pure Math.\ \textbf{35}, Amer.\ Math.\ Soc., Providence, RI, 1979, pp.~3--20.
+
+\bibitem{Zha26}
+R.~Zhang,
+\emph{On $C^k$ convex variants of Stein's weighted $L^2$ conjecture for Bochner--Riesz means},
+preprint (2026), \href{https://arxiv.org/abs/2609.27045}{arXiv:2609.27045}.
+
+\end{thebibliography}
+
+\end{document}
