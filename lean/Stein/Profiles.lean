@@ -78,7 +78,7 @@ theorem tile_smooth [NeZero d] : ContDiff ℝ ∞ (tile b v h Y a) :=
 
 theorem tile_nonneg [NeZero d] (x : Space d) : 0 ≤ tile b v h Y a x := hb.nonneg _
 
-/-- Each translated tile has radius at most half the scaled bump diameter. -/
+/-- For Y > 0 the translated tile is supported within distance z/(2Y) of (h*a) • v. -/
 theorem tile_inside [NeZero d] (hY : 0 < Y) :
     tsupport (tile b v h Y a) ⊆ Metric.closedBall ((h*a) • v) (z / 2 / Y) := by
   intro x hx

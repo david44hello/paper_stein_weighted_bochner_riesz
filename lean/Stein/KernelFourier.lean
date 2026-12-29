@@ -71,7 +71,7 @@ theorem integral_scaled_fourierChar {χ η : ℝ → ℝ}
 def packetWindow (χ : ℝ → ℝ) (Z x : ι → ℝ) : ℝ :=
   ∏ j, χ (x j / Z j)
 
-/-- The frequency kernel for the product window. -/
+/-- Product kernel for η. The Fourier identity below assumes η is the transform of χ and all scales are positive. -/
 def windowKernel (η : ℝ → ℝ) (Z ξ ζ : ι → ℝ) : ℝ :=
   (∏ j, Z j) * ∏ j, η (Z j * (ξ j - ζ j))
 

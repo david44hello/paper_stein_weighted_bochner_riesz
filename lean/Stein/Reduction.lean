@@ -12,7 +12,7 @@ namespace Stein
 variable {n k : ℕ} {C c₀ p κ δ s H D : ℝ} {m : Space n → ℝ}
 
 /-- Estimates at one arithmetic scale, before applying a maximal operator.
-V normalizes frequency volume and T measures support separation. -/
+V is a positive common factor in the two integral bounds. T bounds separation from below. -/
 def PacketEstimates (m : Space n → ℝ) (p κ δ D : ℝ)
     (q : Configuration C c₀ k) : Prop :=
   ∃ (f : Space n → ℂ) (w : Space n → ℝ) (T V : ℝ),
