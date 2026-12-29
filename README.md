@@ -14,18 +14,35 @@ In 1979 Stein asked whether the ball multiplier and the Bochner–Riesz means $`
 
 - `paper/stein_weighted_bochner_riesz_v1.pdf`: the paper (v1, 20 pages).
 - `paper/stein_weighted_bochner_riesz_v1.tex`: its LaTeX source.
+- `lean/`: Lean 4 formalization of all four main results (see [`lean/README.md`](lean/README.md)).
 - `SHA256SUMS`: checksums of the files.
+
+## Lean 4 Verification
+
+Lean 4 source: https://github.com/david44hello/paper_stein_weighted_bochner_riesz/tree/main/lean
+
+**Checked by two separate proof checkers: Lean 4 and nanoda. Statements compared with Comparator.**
+
+All four main results of version 1 of the paper (`Stein.theorem_1_1`, `Stein.corollary_1_2`, `Stein.theorem_1_3a`, and `Stein.theorem_1_3b`) are formally proved in Lean 4, conditional solely on one cited external theorem from the literature: the arithmetic configuration theorem of Cairo, Fenves, Kovač, Oliveira, Zakharov, and Zhang ([arXiv:2611.22465v1](https://arxiv.org/abs/2611.22465v1), Proposition 4.1; Proposition 2.3 in the paper), entered as the explicit typed theorem hypothesis `CFKOZZ C c₀`. There are four conditional statements and zero unconditional statements in the comparison; no step of this paper's own deduction is assumed, no custom Lean axioms are introduced, and no computer check is assumed.
+
+Lean 4 and nanoda checked the proofs, and `lake comparator` matched the four theorems to their formal statements in `lean/RegistryChallenge.lean`. All proofs use only Lean's three standard axioms. See [the Lean README](lean/README.md), [the proof guide](lean/WHAT_TO_READ.md), and [the claim map](lean/CLAIM_MAP.tsv) for full details.
+
+Theorem numbers as in version 1 of the paper.
+
+Blog & proof news: https://mathpreprints.org/u/davegoel/lean/repo/paper_stein_weighted_bochner_riesz/
 
 ## License
 
-- The paper (`paper/`): Copyright (C) Dave Goel 2026–now. All rights reserved.
+- The paper (`paper/`) and our Lean 4 formalization (`lean/`): Copyright (C) Dave Goel 2026–now. All rights reserved. See [`LICENSE`](LICENSE).
+- Third-party dependencies (including Lean 4 and Mathlib) retain their own licenses.
 
 <!-- TIMESTAMP_PROOFS_START -->
 ## Cryptographic Timestamp Proofs
 
 Independent RFC 3161 and OpenTimestamps (Bitcoin blockchain) cryptographic timestamp proofs for each public release:
 
-- **`v1`** — [`timestamps/v1/TIMESTAMP_PROOF.md`](timestamps/v1/TIMESTAMP_PROOF.md) | signed manifest [`timestamps/v1/SHA256SUMS.txt`](timestamps/v1/SHA256SUMS.txt) (3 files: PDF, TeX source, source archive) | RFC 3161 (DigiCert): `2026-12-29 03:23:51 UTC` (verified) | Bitcoin (OpenTimestamps): Pending Bitcoin confirmation (submitted `2026-12-29 03:23 UTC`)
+- **`v1`** — [`timestamps/v1/TIMESTAMP_PROOF.md`](https://github.com/david44hello/paper_stein_weighted_bochner_riesz/blob/main/timestamps/v1/TIMESTAMP_PROOF.md) | signed manifest [`timestamps/v1/SHA256SUMS.txt`](https://github.com/david44hello/paper_stein_weighted_bochner_riesz/blob/main/timestamps/v1/SHA256SUMS.txt) (3 files: PDF, TeX source, source archive) | RFC 3161 (DigiCert): `2026-12-29 03:23:51 UTC` (verified) | Bitcoin (OpenTimestamps): Pending Bitcoin confirmation (submitted `2026-12-29 03:23 UTC`)
+- **`lean_v1`** — [`timestamps/lean_v1/TIMESTAMP_PROOF.md`](https://github.com/david44hello/paper_stein_weighted_bochner_riesz/blob/main/timestamps/lean_v1/TIMESTAMP_PROOF.md) | signed manifest [`timestamps/lean_v1/SHA256SUMS.txt`](https://github.com/david44hello/paper_stein_weighted_bochner_riesz/blob/main/timestamps/lean_v1/SHA256SUMS.txt) (67 files: Lean 4 formalization) | RFC 3161 (DigiCert): `2026-12-29 05:34:31 UTC` (verified) | Bitcoin (OpenTimestamps): Pending Bitcoin confirmation (submitted `2026-12-29 05:34 UTC`)
 
 Each proof certifies its own signed `timestamps/<version>/SHA256SUMS.txt` manifest (distinct from any repository root `SHA256SUMS` file), listing the exact files covered by that release timestamp.
 
