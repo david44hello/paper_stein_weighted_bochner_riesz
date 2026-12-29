@@ -1,0 +1,127 @@
+version: v0.4
+project:
+  name: "Stein's (1979) Weighted Bochner–Riesz Conjecture Is False for Small Orders in Every Dimension Above One"
+  description: >-
+    Given the arithmetic configurations of Cairo et al., let α = log 2 / log C for their
+    separation constant C. In dimension n ≥ 2, Theorem 1.1 and Corollary 1.2 give power loss
+    for the Euclidean Bochner–Riesz multiplier against oriented boxes and centered segments
+    when δ ≥ 0, s ≥ 1 and 6δ + (1 − 1/s) < α. Theorem 1.3(a) gives the corresponding
+    indicator result at δ = 0 for measurable sets with a curved local strict epigraph (t > φ(x)).
+    Theorem 1.3(b) treats the gauge and its square on compact convex bodies with interior
+    origin and such a patch. For a twice differentiable graph with β-Hölder second derivative,
+    0 < β ≤ 1, replace 6 by 2(1 + 4/β) in the threshold. Smooth patches retain 6.
+  authors: [Dave Goel]
+  license: CC-BY-NC-SA-4.0
+  responsible_maintainers: [Dave Goel]
+classification:
+  arxiv: [math.CA]
+  msc2020: [42B15, 42B25, 42B20, 11B30]
+sources:
+- title: "Stein's (1979) Weighted Bochner–Riesz Conjecture Is False for Small Orders in Every Dimension Above One"
+  authors: [Dave Goel]
+  id: "10.5281/zenodo.25736694"
+  type: paper
+  location: https://doi.org/10.5281/zenodo.25736694
+  relationship: formalizes
+  note: "Theorem numbers as in version 1 of the paper."
+- title: "Power loss for the local Mizohata–Takeuchi estimate on smooth hypersurfaces"
+  authors: [Hannah Cairo, Inbo Gottlieb Fenves, Vjekoslav Kovač, Itamar Oliveira, Dmitrii Zakharov, Ruixiang Zhang]
+  id: "arXiv:2611.22465v1"
+  type: paper
+  location: https://arxiv.org/abs/2611.22465v1
+  relationship: other
+  note: "Each statement takes Proposition 4.1 as the hypothesis CFKOZZ, in the form restated in Proposition 2.3 of Goel."
+related_formalizations: []
+prover:
+  name: Lean
+  version: v4.37.1
+dependencies:
+- name: mathlib
+  version: v4.37.1
+artifacts:
+  lean_root: .
+  lean_toolchain: lean-toolchain
+  lakefile: lakefile.toml
+  lake_manifest: lake-manifest.json
+  challenge_module: RegistryChallenge
+  solution_module: RegistrySolution
+  comparator_config: comparator.json
+  verification_script: scripts/check.sh
+  readme: README.md
+  reading_guide: WHAT_TO_READ.md
+  claim_map: CLAIM_MAP.tsv
+  axiom_probe: PrintAxioms.lean
+  frozen_manifest: FROZEN_STATEMENTS_SHA256SUMS
+summary:
+  title: "Stein's (1979) Weighted Bochner–Riesz Conjecture Is False for Small Orders in Every Dimension Above One"
+  abstract: >-
+    Given the arithmetic configurations of Cairo et al., for each sufficiently large R there
+    are nonzero smooth f and w supported compactly inside the ball of radius R, with w
+    nonnegative, for which the weighted squared output of the Bochner–Riesz multiplier
+    satisfies ∫ |T_m f|² w ≥ c R^e ∫ |f|² (M(w^s))^(1/s) for a constant c > 0,
+    where T_m is the multiplier and M is the specified maximal operator.
+    For the Euclidean ball the power e is
+    (α − 6δ − (1 − 1/s))/6 whenever n ≥ 2, δ ≥ 0, s ≥ 1 and the numerator is positive.
+    The exponent doubles at 336 C^(3k) for all sufficiently large k = 2^j, j ≥ 1.
+    A local strict epigraph of a C² graph with horizontal tangent, nonzero Hessian at the
+    base point and β-Hölder second derivatives, 0 < β ≤ 1, gives the corresponding
+    indicator bound for measurable sets at order zero. For compact convex bodies with
+    interior origin and such a patch of the interior, the symbols use the positive
+    parts of one minus the gauge or its square raised to order δ. For n ≥ 2 and s ≥ 1, put
+    p = 1 + 4/β, or p = 3 at a smooth patch. The exponent is (α − (1 − 1/s))/(2p)
+    for the indicator at order zero, and (α − 2pδ − (1 − 1/s))/(2p) for the convex
+    body multipliers at δ ≥ 0. In each case the numerator must be positive.
+status:
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: [propext, Classical.choice, Quot.sound]
+  scope: >-
+    All four compared statements use one common outside input, CFKOZZ, corresponding to
+    Proposition 4.1 of Cairo et al. This arithmetic existence theorem is assumed as a
+    hypothesis. No step in Goel's deduction is assumed. Only the comparison challenge has
+    four open proof bodies. The solution proves Theorem 1.1, Corollary 1.2, and both parts
+    of Theorem 1.3. The separate nonstationary-phase estimate of Lemma 2.6, auxiliary
+    comparisons for other maximal operators, historical comparisons, open questions
+    and positive results cited for other regimes are outside the scope. This includes
+    the discussion in Remark 4.1 of scaling, monotonicity in δ, the positive range
+    δ > (n − 1)/2 and the critical order. Stein.corollary_1_2 also proves the comparison
+    from Lemma 2.1 between centered segments and boxes in dimension n ≥ 2 for continuous nonnegative
+    weights with compact support. The paper states this comparison without compact support.
+    Theorem 1.1 supplies the box power loss of Corollary 1.2.
+automation:
+  methods:
+  - method: agent
+    models: [Gemini, ChatGPT]
+    tool_setup: "Gemini and ChatGPT wrote the Lean files."
+fidelity:
+  divergences: >-
+    The proof uses the true graph phase with one frequency derivative and Plancherel to
+    estimate the spatial cutoff. It avoids repeated integration by parts and treats
+    finite and infinite regularity together. It gives both maximal functions and a
+    stronger sequence bound also for Theorem 1.3. The constants are uniform in s.
+    Boxes and centered segments are parametrized by the unit cube and unit interval.
+    The box assertion in Corollary 1.2 follows from theorem_1_1. The comparison of the
+    two maximal functions in corollary_1_2 covers continuous nonnegative weights of compact support in n ≥ 2.
+review:
+  status: agent-reviewed
+  reviewers: [Claude]
+  notes: "Claude compared each Lean statement in this entry with the paper. Lean's kernel and lake comparator checked the proofs."
+alignment:
+  namespace: Stein
+  statements:
+  - source: "Theorem 1.1. Euclidean power loss for oriented boxes, with doubled exponent on the sequence."
+    lean: Stein.theorem_1_1
+    module: RegistryChallenge
+    status: proved
+  - source: "Corollary 1.2. Centered-line power loss and failure of the weighted inequality."
+    lean: Stein.corollary_1_2
+    module: RegistryChallenge
+    status: proved
+  - source: "Theorem 1.3(a). Power loss for a measurable set at a curved graph, including the smooth improvement."
+    lean: Stein.theorem_1_3a
+    module: RegistryChallenge
+    status: proved
+  - source: "Theorem 1.3(b). Power loss for the gauge and its square at a curved patch of a compact convex body with interior origin, including the smooth improvement."
+    lean: Stein.theorem_1_3b
+    module: RegistryChallenge
+    status: proved
