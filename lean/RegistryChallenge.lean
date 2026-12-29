@@ -59,7 +59,7 @@ abbrev Space (n : ℕ) := EuclideanSpace ℝ (Fin n)
 
 variable {n : ℕ}
 
-/-- Average after mapping the unit cube onto an oriented box containing x at parameter a. -/
+/-- With positive side lengths and a in the unit cube, this averages over the oriented box containing x. -/
 def boxAvg (w : Space n → ℝ) (x : Space n) (e : OrthonormalBasis (Fin n) ℝ (Space n))
     (l a : Fin n → ℝ) : ℝ :=
   ∫ t in Icc (0 : Fin n → ℝ) 1, w (x + ∑ i, (l i * (t i - a i)) • e i)
@@ -68,7 +68,7 @@ def rectMax (w : Space n → ℝ) (x : Space n) : ℝ :=
   sSup {v | ∃ (e : OrthonormalBasis (Fin n) ℝ (Space n)) (l a : Fin n → ℝ),
     (∀ i, 0 < l i) ∧ a ∈ Icc 0 1 ∧ v = boxAvg w x e l a}
 
-/-- The unit interval parameterizes a centered segment of length twice r. -/
+/-- For a unit vector u and positive r, the interval parametrizes a centered segment of length 2r. -/
 def lineAvg (w : Space n → ℝ) (x u : Space n) (r : ℝ) : ℝ :=
   ∫ t in Icc (0 : ℝ) 1, w (x + (2 * r * (t - 1/2)) • u)
 

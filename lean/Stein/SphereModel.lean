@@ -88,8 +88,8 @@ private lemma sphere_axis {θ : Space d → ℝ}
       exact (div_le_self (sq_nonneg _) (by norm_num)).trans
         (le_mul_of_one_le_left (sq_nonneg _) hD)
 
-/-- In graph coordinates the gap factors into the vertical displacement
-and a coefficient close to two. -/
+/-- For ‖u‖ ≤ 1/4 the gap equals σ times (2√(1 − ‖u‖²) − σ).
+The next lemma bounds this coefficient when 0 < σ ≤ 1/2. -/
 private lemma sphere_gap {u : Space d} (hu : ‖u‖ ≤ 1 / 4) (σ : ℝ) :
     1 - ‖joinCoord u (-Real.sqrt (1 - ‖u‖ ^ 2) + σ)‖ ^ 2 =
       (2 * Real.sqrt (1 - ‖u‖ ^ 2) - σ) * σ := by

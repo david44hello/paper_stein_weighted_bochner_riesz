@@ -22,7 +22,7 @@ The oriented boxes use a unit cube parametrization. [Rigid](Stein/Rigid.lean) id
 
 ## The common Fourier construction
 
-Read [Construction](Stein/Construction.lean) for the order of the estimates. The input has horizontal dimension d = n − 1. The frequency packets have width proportional to 1/Y, and the weight is centered at vertical coordinate 10T. In [Packet](Stein/Packet.lean), `freq` describes the uncut frequency data, `phys` its inverse transform and `trunc` the test function after spatial restriction.
+Read [Construction](Stein/Construction.lean) for the order of the estimates. The input has horizontal dimension d = n − 1. Each frequency packet has horizontal scale 1/Y. Its vertical scale relative to the graph is proportional to 1/T, since `freq` multiplies the vertical displacement by T/10. The weight is centered at vertical coordinate 10T. In [Packet](Stein/Packet.lean), `freq` describes the uncut frequency data, `phys` its inverse transform and `trunc` the test function after spatial restriction.
 
 * [Inversion](Stein/Inversion.lean) proves the pointwise identities by separating the last coordinate. [Laplace](Stein/Laplace.lean) evaluates the vertical main term by analytic continuation and dominated convergence. [LaplaceBounds](Stein/LaplaceBounds.lean) bounds its positive amplitude. [Vertical](Stein/Vertical.lean) controls the difference from that term.
 * [KernelBound](Stein/KernelBound.lean) expands the weighted square and keeps the nonnegative contributions from collisions. [KernelModel](Stein/KernelModel.lean) controls phase differences on those pairs using the slope bound and a Taylor expansion along one curved axis. [Profiles](Stein/Profiles.lean) proves disjointness and the exact integrals for the individual packets and their sum.

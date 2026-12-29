@@ -12,7 +12,7 @@ namespace Stein
 
 variable {ι : Type*} [Fintype ι] {φ : ℝ → ℝ} {Y r : ℝ}
 
-/-- A product bump centred at `c`, at inverse width `Y`. -/
+/-- Product of the values of φ at the scaled coordinate differences Y(u j − c j). -/
 def packetBump (φ : ℝ → ℝ) (Y : ℝ) (c u : ι → ℝ) : ℝ :=
   ∏ j, φ (Y * (u j - c j))
 

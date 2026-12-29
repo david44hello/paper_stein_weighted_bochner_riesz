@@ -223,7 +223,7 @@ def xrayWave (B : Finset (ℝ × ℝ)) (μ h a t : ℝ) : ℂ :=
 
 variable {n : ℕ} {χ : ℝ → ℝ} {C μ h Y T cT : ℝ}
 
-/-- The smooth weight in ambient dimension n + 1, with the time coordinate last. -/
+/-- The weight in dimension n + 1, with time last. It is smooth when χ is smooth. -/
 def xrayWeight (χ : ℝ → ℝ) (B : Finset (ℝ × ℝ)) (μ h Y T t₀ : ℝ)
     (x : Space (n + 1)) : ℝ :=
   χ ((x (Fin.last n) - t₀) / T) * (∏ j : Fin n, χ (x j.castSucc / Y)) *

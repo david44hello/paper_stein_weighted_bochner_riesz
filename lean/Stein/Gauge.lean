@@ -105,8 +105,8 @@ theorem shiftedGap_regular (sq : Bool) :
   · exact contDiffAt_const.sub hc
   · exact contDiffAt_const.sub (hc.pow 2)
 
-/-- At the base point the inward derivative of the gap is the reciprocal of
-the supporting height, doubled for the squared gauge. -/
+/-- At the base point the derivative in the chosen vertical coordinate is
+1 divided by −(e.symm (U p)).2, doubled for the squared gauge. -/
 theorem gap_deriv (sq : Bool) :
     HasDerivAt (fun t => shiftedGap K p U e φ sq (0, t))
       ((if sq then 2 else 1) / (-(e.symm (U p)).2)) 0 := by

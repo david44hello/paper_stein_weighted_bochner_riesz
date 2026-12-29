@@ -241,7 +241,7 @@ theorem kernelBound_of_fourier_nonneg (A : Finset ℝ) (B : Finset (ℝ × ℝ))
   rw [prod_kernelScales, Fintype.card_fin, mul_comm (Y ^ d * T), ← mul_assoc (κ ^ (d+1))] at bound
   exact bound
 
-/-- The graph estimate for any time centre and any integrable even window. -/
+/-- For an integrable even window, assume kernelEta is nonnegative everywhere and at least κ on |s| ≤ r. -/
 theorem kernelBound_of_integrable (A : Finset ℝ) (B : Finset (ℝ × ℝ)) (t₀ : ℝ)
     (hχ : Integrable χ) (he : Function.Even χ)
     (hn : ∀ s, 0 ≤ kernelEta χ s) (hl : ∀ s, |s| ≤ r → κ ≤ kernelEta χ s)

@@ -9,8 +9,8 @@ namespace Stein
 
 variable {d : ℕ} [NeZero d]
 
-/-- A graph symbol with one prescribed bent direction. Only a first derivative
-is needed on the whole chart. The higher order expansion is along one axis. -/
+/-- The axis estimate compares the graph with a quadratic of coefficient μ/2 ≠ 0.
+For γ > 0 the remainder has higher order. The graph is continuously differentiable. -/
 structure LocalModel (m : Space (d+1) → ℝ) (δ γ : ℝ) where
   θ : Space d → ℝ
   μ : ℝ

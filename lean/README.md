@@ -45,7 +45,7 @@ The oriented-box assertion in Corollary 1.2(2) is covered by `Stein.theorem_1_1`
 
 In Theorem 1.3 the graph has horizontal tangent and nonzero Hessian at the base point. For a twice continuously differentiable graph with β-Hölder second derivative, 0 < β ≤ 1, take p = 1 + 4/β. For a smooth patch take p = 3. Both parts include the line and box versions and the sequence estimate with some κ ≥ 1, which may depend on C, c₀, the set, dimension, patch, β, order and choice of gauge power. At δ = 0 the symbol is zero wherever the base of the positive power is nonpositive.
 
-The proof uses a second-moment estimate in place of Lemma 2.6. This package omits that separate nonstationary-phase lemma, the comparisons with the strong, Hardy–Littlewood and tube maximal operators, the historical results quoted in the introduction, or the discussion in Remark 4.1 of scaling constraints, monotonicity in δ, the positive range δ > (n − 1)/2, the critical order and open questions.
+The proof uses a second-moment estimate in place of Lemma 2.6. This package omits that separate nonstationary-phase lemma, the comparisons with the strong, Hardy–Littlewood and tube maximal operators, the historical results quoted in the introduction, and the discussion in Remark 4.1 of scaling constraints, monotonicity in δ, the positive range δ > (n − 1)/2, the critical order and open questions.
 
 ## Verification
 

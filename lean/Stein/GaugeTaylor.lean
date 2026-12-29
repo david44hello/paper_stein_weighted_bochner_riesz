@@ -12,7 +12,7 @@ namespace Stein
 namespace GaugePatch
 variable {m : ℕ} {F : Space m × ℝ → ℝ}
 
-/-- The vertical derivative of the flattened function along the graph. -/
+/-- The Fréchet derivative at (x, 0) applied to (0, 1), using zero if it is undefined. -/
 def verticalSlope (F : Space m × ℝ → ℝ) (x : Space m) : ℝ :=
   fderiv ℝ F (x, 0) (0, 1)
 
